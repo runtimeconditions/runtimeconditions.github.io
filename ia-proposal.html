@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proposal: information architecture | Runtime Conditions</title>
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Runtime Conditions is an open, machine-readable way to describe what an app needs to run, so the platform can provide it." />
+    <link rel="canonical" href="https://runtimeconditions.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Runtime Conditions" />
+    <meta property="og:description" content="Runtime Conditions is an open, machine-readable way to describe what an app needs to run, so the platform can provide it." />
+    <meta property="og:url" content="https://runtimeconditions.io/" />
+    <meta property="og:site_name" content="Runtime Conditions" />
+    <meta property="og:image" content="https://runtimeconditions.io/assets/social-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Runtime Conditions logo: declare what your app needs to run." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Runtime Conditions" />
+    <meta name="twitter:description" content="Runtime Conditions is an open, machine-readable way to describe what an app needs to run, so the platform can provide it." />
+    <meta name="twitter:image" content="https://runtimeconditions.io/assets/social-card.jpg" />
+    <meta name="twitter:image:alt" content="Runtime Conditions logo: declare what your app needs to run." />
+    <link rel="icon" type="image/svg+xml" href="assets/runtime-conditions-icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/styles.css?v=5" />
+    <style>
+      /* Proposal page only. */
+      .p-hero { padding: 64px 0 40px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 50% 90% at 0% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), radial-gradient(ellipse 40% 80% at 100% 0%, color-mix(in srgb, var(--accent-alt) 12%, transparent), transparent 70%); }
+      .p-hero h1 { max-width: 900px; margin: 10px 0 14px; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em; }
+      .p-lede { max-width: 760px; margin: 0 0 22px; color: var(--muted); font-size: 19px; }
+      .p-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0; color: var(--muted); font-size: 14.5px; }
+      .p-meta span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 12px 3px -12px; border-radius: 50%; background: var(--line); }
+      .p-meta a { display: inline-flex; align-items: center; gap: 8px; font-weight: 720; text-decoration: none; }
+      .p-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding-top: 48px; padding-bottom: 96px; }
+      .p-toc { position: sticky; top: 104px; align-self: start; font-size: 14px; }
+      .p-toc p { margin: 0 0 10px; color: var(--muted); font-size: 12px; font-weight: 780; letter-spacing: 0.05em; text-transform: uppercase; }
+      .p-toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+      .p-toc a { display: block; padding: 6px 10px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; }
+      .p-toc a:hover { border-color: var(--accent); color: var(--ink); }
+      .p-body { max-width: 900px; }
+      .p-body section { margin-bottom: 64px; scroll-margin-top: 100px; }
+      .p-body h2 { margin: 0 0 14px; font-size: 30px; letter-spacing: -0.015em; }
+      .p-body h3 { margin: 0 0 10px; font-size: 18px; }
+      .p-body > section > p { color: var(--muted); font-size: 17px; }
+      .p-summary { padding: 22px 24px; border: 1px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); font-size: 17px; }
+      .p-summary p:last-child { margin: 0; }
+      .p-goals, .p-decisions { display: grid; gap: 12px; margin: 0; padding-left: 22px; font-size: 16.5px; }
+      .p-goals li::marker, .p-decisions li::marker { color: var(--accent); font-weight: 800; }
+      .p-grid { display: grid; gap: 16px; margin-top: 20px; }
+      .p-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .p-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .p-card { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .p-card dl { display: grid; gap: 4px; margin: 0; }
+      .p-card dt { margin-top: 8px; color: var(--accent-alt); font-size: 12px; font-weight: 780; letter-spacing: 0.05em; text-transform: uppercase; }
+      .p-card dd { margin: 0; }
+      .p-card ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
+      .p-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 760; vertical-align: 1px; white-space: nowrap; }
+      .p-tag.is-built { background: var(--accent-soft); color: var(--accent-ink); }
+      .p-tag.is-next { background: color-mix(in srgb, var(--accent-alt) 16%, transparent); color: var(--accent-alt); }
+      .p-tag.is-later { background: var(--chip-bg); color: var(--muted); }
+      .p-tag.is-ext { border: 1px solid var(--line); color: var(--muted); }
+      .p-map { margin-top: 20px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+      .p-map-root { width: max-content; margin: 0 auto 22px; padding: 10px 20px; border-radius: 999px; background: linear-gradient(90deg, #008878, #a044db); color: #ffffff; font-weight: 780; }
+      .p-map-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1.2fr); gap: 16px; }
+      .p-map-col { display: grid; align-content: start; min-width: 0; overflow-wrap: anywhere; gap: 10px; padding-top: 16px; border-top: 3px solid var(--accent); }
+      .p-node { font-weight: 780; }
+      .p-map-col ul { display: grid; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 14px; }
+      .p-map-col li, .p-map-groups > div { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+      .p-map-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+      .p-map-groups b { display: block; margin-bottom: 6px; color: var(--accent); font-size: 13px; }
+      .p-map-groups ul { gap: 4px; margin: 0; }
+      .p-map-groups li { padding: 0; border: 0; background: none; }
+      .p-sections { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: sec; }
+      .p-sections li { display: grid; grid-template-columns: 34px 170px minmax(0, 1fr) minmax(0, 0.8fr); align-items: baseline; gap: 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); counter-increment: sec; }
+      .p-sections li::before { content: counter(sec); color: var(--accent); font-weight: 800; }
+      .p-sections span { color: var(--muted); }
+      .p-sections em { color: var(--accent); font-size: 14px; font-style: normal; font-weight: 650; }
+      .p-flow { margin-top: 18px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .p-flow ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .p-flow li { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 650; }
+      .p-flow li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+      .p-flow li + li::before { content: ""; width: 26px; height: 15px; margin: 0 6px 0 -2px; background: linear-gradient(90deg, var(--accent-alt) 0 32%, var(--accent) 32%); -webkit-mask: var(--arrow-mask) center / contain no-repeat; mask: var(--arrow-mask) center / contain no-repeat; }
+      .p-flow li:first-child { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+      .p-phase-tag { margin: 0 0 6px; color: var(--muted); font-size: 12px; font-weight: 780; letter-spacing: 0.05em; text-transform: uppercase; }
+      .p-phase.is-done { border-color: var(--accent); }
+      .p-phase.is-done .p-phase-tag { color: var(--accent); }
+      @media (max-width: 960px) {
+        .p-layout { grid-template-columns: minmax(0, 1fr); }
+        .p-toc { position: static; }
+        .p-map-cols, .p-grid-3 { grid-template-columns: minmax(0, 1fr); }
+        .p-sections li { grid-template-columns: 28px minmax(0, 1fr); }
+        .p-sections span, .p-sections em { grid-column: 2; }
+      }
+      @media (max-width: 640px) {
+        .p-grid-2 { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html"><img class="brand-logo" src="assets/runtime-conditions-logo.svg" width="165" height="56" alt="Runtime Conditions"></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg class="nav-toggle-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-toggle-top" d="M4 7h16"/><path class="nav-toggle-mid" d="M4 12h16"/><path class="nav-toggle-bottom" d="M4 17h16"/></svg><span class="visually-hidden">Menu</span></button>
+        <nav class="top-links" id="site-nav" aria-label="Top links">
+          <a href="start.html" data-tip="Read the guide, from the core ideas to running the demo"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Docs</span></a>
+          <a href="how-it-works.html" data-tip="See the four stages, from a line of code to a running app"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span>How it works</span></a>
+          <a href="features.html" data-tip="What Runtime Conditions gives developers and platform teams"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Features</span></a>
+          <a href="https://github.com/runtimeconditions/spec/blob/main/docs/sixth-draft.md" data-tip="Read the latest draft of the specification" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><span>Specification</span></a>
+          <a href="https://extensions.runtimeconditions.io/" data-tip="Browse every extension and its Go, Python, TypeScript and Java packages" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Registry</span></a>
+          <a href="community.html" data-tip="Talk to the people building Runtime Conditions"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Community</span></a>
+          <a class="social-link social-github" href="https://github.com/runtimeconditions" data-tip="Browse the Runtime Conditions repositories on GitHub" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="visually-hidden">GitHub</span></a>
+          <a class="social-link social-slack" href="https://cloud-native.slack.com/archives/C0C0R4M65FZ" data-tip="Join the conversation on the CNCF Slack" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path class="slack-red" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path class="slack-blue" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path class="slack-green" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path class="slack-yellow" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg><span class="visually-hidden">Slack</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch theme"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      </div>
+    </header>
+
+    <main class="landing p-page">
+      <header class="p-hero">
+        <div class="l-wrap">
+          <p class="l-eyebrow">Proposal for review</p>
+          <h1>Information architecture and user flow for runtimeconditions.io</h1>
+          <p class="p-lede">How the site is organised, what each page is for, and how each kind of reader moves from their first question to the page that answers it.</p>
+          <p class="p-meta"><span>Draft, 30 November 2026</span><span>For the maintainers</span><a href="index.html">Open the prototype home page <span class="arrow" aria-hidden="true"></span></a></p>
+        </div>
+      </header>
+
+      <div class="l-wrap p-layout">
+        <nav class="p-toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#summary">Summary</a></li>
+            <li><a href="#goals">What the site must do</a></li>
+            <li><a href="#readers">Who reads it</a></li>
+            <li><a href="#sitemap">Site map</a></li>
+            <li><a href="#navigation">Navigation</a></li>
+            <li><a href="#home">The home page</a></li>
+            <li><a href="#flows">How readers move</a></li>
+            <li><a href="#docs">Docs grouping</a></li>
+            <li><a href="#phases">Phases</a></li>
+            <li><a href="#decisions">Decisions needed</a></li>
+          </ol>
+        </nav>
+
+        <article class="p-body">
+          <section id="summary">
+            <h2>Summary</h2>
+            <div class="p-summary">
+              <p>The home page becomes a product page that explains Runtime Conditions from start to finish, led by a large, interactive <strong>How it works</strong>. The existing guide becomes the <strong>Docs</strong>, unchanged in content, and is later grouped by reader. Every page shares one top navigation: <strong>Docs, How it works, Specification, Registry, Community</strong>.</p>
+              <p><strong>Phase 1 is built</strong> and live in this preview. Phases 2 and 3 need the decisions listed at the end.</p>
+            </div>
+          </section>
+
+          <section id="goals">
+            <h2>What the site must do</h2>
+            <ol class="p-goals">
+              <li><strong>Explain the idea in two minutes,</strong> without asking the reader to read a block of text first.</li>
+              <li><strong>Send each reader to the right place.</strong> A developer and a platform engineer want different pages.</li>
+              <li><strong>Keep the depth.</strong> The guide stays complete; the home page is a way in, not a replacement.</li>
+              <li><strong>Stay neutral.</strong> Runtime Conditions is seeking a parent project, so the site looks like a mature open-source project without claiming foundation status, adopters or logos it does not have.</li>
+            </ol>
+          </section>
+
+          <section id="readers">
+            <h2>Who reads it</h2>
+            <p>Four kinds of reader, matching the roles in Core concepts. Each arrives with one question.</p>
+            <div class="p-grid p-grid-2">
+              <div class="p-card">
+                <h3>Application developer</h3>
+                <dl>
+                  <dt>Arrives asking</dt><dd>What do I add to my code, and what do I get?</dd>
+                  <dt>Should leave with</dt><dd>Packages installed, declarations written, a profile generated.</dd>
+                </dl>
+              </div>
+              <div class="p-card">
+                <h3>Platform engineer</h3>
+                <dl>
+                  <dt>Arrives asking</dt><dd>How would my platform read a profile and provide what it asks for?</dd>
+                  <dt>Should leave with</dt><dd>How adapters work, and the demo running on Kratix.</dd>
+                </dl>
+              </div>
+              <div class="p-card">
+                <h3>Evaluator</h3>
+                <dl>
+                  <dt>Arrives asking</dt><dd>Why this, and how is it different from Compose, ConfigMaps or Crossplane?</dd>
+                  <dt>Should leave with</dt><dd>The core ideas, the FAQ answers, and the specification.</dd>
+                </dl>
+              </div>
+              <div class="p-card">
+                <h3>Contributor or extension author</h3>
+                <dl>
+                  <dt>Arrives asking</dt><dd>How do I add vocabulary, or help shape the specification?</dd>
+                  <dt>Should leave with</dt><dd>Extensions, the registry, the repositories and the Slack channel.</dd>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <section id="sitemap">
+            <h2>Site map</h2>
+            <p>Five top-level areas. Two of them are external today and stay that way until there is a reason to move them.</p>
+            <div class="p-map">
+              <div class="p-map-root">runtimeconditions.io</div>
+              <div class="p-map-cols">
+                <div class="p-map-col">
+                  <div class="p-node p-node-top">Home <span class="p-tag is-built">Built</span></div>
+                  <ul>
+                    <li>Hero</li>
+                    <li>How it works, 4 stages</li>
+                    <li>Why it exists</li>
+                    <li>Who it's for</li>
+                    <li>Design principles</li>
+                    <li>Get started</li>
+                    <li>Community</li>
+                  </ul>
+                </div>
+                <div class="p-map-col p-map-wide">
+                  <div class="p-node p-node-top">Docs <span class="p-tag is-built">Built</span> <span class="p-tag is-next">Grouping in phase 2</span></div>
+                  <div class="p-map-groups">
+                    <div><b>Get started</b><ul><li>Start here</li><li>Run the demo</li></ul></div>
+                    <div><b>Concepts</b><ul><li>Core concepts</li><li>Profile shape</li><li>Extensions</li></ul></div>
+                    <div><b>For developers</b><ul><li>Code to profile</li><li>rc CLI</li></ul></div>
+                    <div><b>For platform teams</b><ul><li>Adapters</li></ul></div>
+                    <div><b>Reference</b><ul><li>Source map</li><li>FAQ</li></ul></div>
+                  </div>
+                </div>
+                <div class="p-map-col">
+                  <div class="p-node p-node-top">Specification <span class="p-tag is-ext">GitHub</span></div>
+                  <ul><li>Sixth draft</li><li>Later: rendered here, by version <span class="p-tag is-later">Phase 3</span></li></ul>
+                  <div class="p-node p-node-top">Registry <span class="p-tag is-ext">Subdomain</span></div>
+                  <ul><li>extensions.runtimeconditions.io</li></ul>
+                  <div class="p-node p-node-top">Community <span class="p-tag is-later">Page in phase 3</span></div>
+                  <ul><li>Today: a home page section</li><li>GitHub, Slack, how to contribute</li></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="navigation">
+            <h2>Navigation</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Where</th><th>What it holds</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Top bar, every page</strong></td><td>Logo to Home. Docs, How it works, Specification, Registry, Community. GitHub and Slack.</td><td><span class="p-tag is-built">Built</span></td></tr>
+                  <tr><td><strong>Reading progress</strong></td><td>The bar under the header, with the buggy, on every page.</td><td><span class="p-tag is-built">Built</span></td></tr>
+                  <tr><td><strong>Docs sidebar</strong></td><td>Today a flat list of chapters 00 to 09. Proposed: the same chapters under the five group headings above.</td><td><span class="p-tag is-next">Phase 2</span></td></tr>
+                  <tr><td><strong>Within a docs page</strong></td><td>Previous and next cards, built. An "On this page" list for long chapters such as Code to profile and Extensions.</td><td><span class="p-tag is-next">Phase 2</span></td></tr>
+                  <tr><td><strong>Search</strong></td><td>A static search index built with the site, so it needs no server.</td><td><span class="p-tag is-next">Phase 2</span></td></tr>
+                  <tr><td><strong>Footer, every page</strong></td><td>Guide, Project and Community columns, and the adoption status line.</td><td><span class="p-tag is-built">Built</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="home">
+            <h2>The home page, section by section</h2>
+            <p>Each section answers one question, in the order a new reader asks them, and ends with a way to go deeper.</p>
+            <ol class="p-sections">
+              <li><b>Hero</b><span>What is this, in one sentence?</span><em>Get started, See how it works</em></li>
+              <li><b>Works with</b><span>Does it fit my stack?</span><em>Languages, the rc CLI, adapters</em></li>
+              <li><b>How it works</b><span>How does it actually work? Four stages: declare, generate, fulfil, run. Each stage names who does it.</span><em>Each stage links to its chapter</em></li>
+              <li><b>Why it exists</b><span>Why would I need this?</span><em>Core concepts</em></li>
+              <li><b>Who it's for</b><span>Is this for me?</span><em>Code to profile, Adapters, Extensions</em></li>
+              <li><b>Design principles</b><span>Can I trust how it is designed?</span><em>Profile shape, Extensions</em></li>
+              <li><b>Get started</b><span>How do I try it in five minutes?</span><em>rc CLI, Code to profile</em></li>
+              <li><b>Community</b><span>Who is behind it, and where do I talk to them?</span><em>GitHub, Slack, Specification, Registry</em></li>
+              <li><b>Closing call to action</b><span>What do I do next?</span><em>Read the guide, Run the demo</em></li>
+            </ol>
+          </section>
+
+          <section id="flows">
+            <h2>How readers move through the site</h2>
+            <p>Every path starts on the home page and goes through How it works. That is where the four stages are explained once, so the docs can assume them.</p>
+            <div class="p-flow">
+              <h3>Application developer</h3>
+              <ol><li>Home</li><li>How it works, stages 1 and 2</li><li>Who it's for: developers</li><li>Code to profile, pick a language</li><li>rc CLI</li><li>Run the demo</li></ol>
+            </div>
+            <div class="p-flow">
+              <h3>Platform engineer</h3>
+              <ol><li>Home</li><li>How it works, stages 3 and 4</li><li>Who it's for: platform teams</li><li>Adapters</li><li>Run the demo</li><li>Specification</li></ol>
+            </div>
+            <div class="p-flow">
+              <h3>Evaluator</h3>
+              <ol><li>Home</li><li>Why it exists</li><li>Core concepts</li><li>FAQ: Compose, ConfigMaps</li><li>Specification</li><li>Community</li></ol>
+            </div>
+            <div class="p-flow">
+              <h3>Contributor or extension author</h3>
+              <ol><li>Home</li><li>Who it's for: extension authors</li><li>Extensions</li><li>Registry</li><li>GitHub</li><li>Slack</li></ol>
+            </div>
+          </section>
+
+          <section id="docs">
+            <h2>Docs grouping</h2>
+            <p>The chapters stay as they are, and keep their URLs, so existing links keep working. Only Start here moves, because the home page now lives at the root.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Chapter</th><th>Proposed group</th><th>URL</th></tr></thead>
+                <tbody>
+                  <tr><td>00 Start here</td><td>Get started</td><td><code>index.html</code> moves to <code>start.html</code> <span class="p-tag is-built">Built</span></td></tr>
+                  <tr><td>07 Run the demo</td><td>Get started</td><td>Unchanged</td></tr>
+                  <tr><td>01 Core concepts</td><td>Concepts</td><td>Unchanged</td></tr>
+                  <tr><td>02 Profile shape</td><td>Concepts</td><td>Unchanged</td></tr>
+                  <tr><td>04 Extensions</td><td>Concepts</td><td>Unchanged</td></tr>
+                  <tr><td>03 Code to profile</td><td>For developers</td><td>Unchanged</td></tr>
+                  <tr><td>05 rc CLI</td><td>For developers</td><td>Unchanged</td></tr>
+                  <tr><td>06 Adapters</td><td>For platform teams</td><td>Unchanged</td></tr>
+                  <tr><td>08 Reference</td><td>Reference</td><td>Unchanged</td></tr>
+                  <tr><td>09 FAQ</td><td>Reference</td><td>Unchanged</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="phases">
+            <h2>Phases</h2>
+            <div class="p-grid p-grid-3">
+              <div class="p-card p-phase is-done">
+                <p class="p-phase-tag">Phase 1, in this preview</p>
+                <h3>A way in</h3>
+                <ul>
+                  <li>New home page with the interactive How it works</li>
+                  <li>Start here moved into the docs</li>
+                  <li>One top navigation on every page</li>
+                  <li>Branded arrows, reading progress, back to top</li>
+                </ul>
+              </div>
+              <div class="p-card p-phase">
+                <p class="p-phase-tag">Phase 2</p>
+                <h3>Docs that scale</h3>
+                <ul>
+                  <li>Sidebar grouped into the five headings</li>
+                  <li>"On this page" lists for long chapters</li>
+                  <li>Static search</li>
+                  <li>A 404 page that points back to the docs</li>
+                </ul>
+              </div>
+              <div class="p-card p-phase">
+                <p class="p-phase-tag">Phase 3</p>
+                <h3>A project home</h3>
+                <ul>
+                  <li>A Community page: how to contribute, where to talk</li>
+                  <li>The specification rendered on the site, by version</li>
+                  <li>Adopters and news, once there is something to show</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="decisions">
+            <h2>Decisions needed</h2>
+            <ol class="p-decisions">
+              <li><strong>Tone and branding.</strong> Is the home page right for a project seeking a parent project? It avoids foundation branding and adopter logos on purpose.</li>
+              <li><strong>Docs groups.</strong> Are the five groups above the right ones, and in the right order?</li>
+              <li><strong>Start here.</strong> Keep it as the first docs page, or fold it into the home page now that How it works covers the same ground?</li>
+              <li><strong>Stage wording.</strong> The four stages simplify the demo. Please check that each one is accurate.</li>
+              <li><strong>Specification.</strong> Should it be published on this site, or stay on GitHub?</li>
+            </ol>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html"><img src="assets/runtime-conditions-logo.svg" width="141" height="48" alt="Runtime Conditions"></a>
+          <p>A machine-readable way for developers to declare what an app needs to run, so the platform can provide it.</p>
+          <div class="footer-social">
+            <a class="social-link social-github" href="https://github.com/runtimeconditions" aria-label="Runtime Conditions on GitHub" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            <a class="social-link social-slack" href="https://cloud-native.slack.com/archives/C0C0R4M65FZ" aria-label="Runtime Conditions on the CNCF Slack" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path class="slack-red" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path class="slack-blue" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path class="slack-green" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path class="slack-yellow" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Guide">
+          <h2>Guide</h2>
+          <ul>
+            <li><a href="start.html">Start here</a></li>
+            <li><a href="concepts.html">Core concepts</a></li>
+            <li><a href="spec.html">Profile shape</a></li>
+            <li><a href="developers.html">Code to profile</a></li>
+            <li><a href="cli.html">rc CLI</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Project">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="how-it-works.html">How it works</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="https://github.com/runtimeconditions/spec/blob/main/docs/sixth-draft.md" target="_blank" rel="noopener noreferrer">Current draft</a></li>
+            <li><a href="https://extensions.runtimeconditions.io/" target="_blank" rel="noopener noreferrer">Extension registry</a></li>
+            <li><a href="https://github.com/runtimeconditions/rc-demos/blob/main/README.md" target="_blank" rel="noopener noreferrer">Run the demo</a></li>
+            <li><a href="reference.html">Source map</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h2>Community</h2>
+          <ul>
+            <li><a href="community.html">Get involved</a></li>
+            <li><a href="https://github.com/runtimeconditions" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://cloud-native.slack.com/archives/C0C0R4M65FZ" target="_blank" rel="noopener noreferrer">CNCF Slack</a></li>
+            <li><a href="https://github.com/runtimeconditions/runtimeconditions.github.io/issues" target="_blank" rel="noopener noreferrer">Improve this guide</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Runtime Conditions contributors.</span>
+        <span>Runtime Conditions is seeking adoption by an established parent project.</span>
+      </div>
+    </footer>
+    <script src="assets/buggy.js?v=4" defer></script>
+  </body>
+</html>

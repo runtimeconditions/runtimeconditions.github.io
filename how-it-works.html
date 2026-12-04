@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How it works: Runtime Conditions</title>
+    <meta name="description" content="Follow an app from a line of code to a running app, through the four stages of Runtime Conditions." />
+    <link rel="canonical" href="https://runtimeconditions.io/how-it-works.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="How it works: Runtime Conditions" />
+    <meta property="og:description" content="Follow an app from a line of code to a running app, through the four stages of Runtime Conditions." />
+    <meta property="og:url" content="https://runtimeconditions.io/how-it-works.html" />
+    <meta property="og:site_name" content="Runtime Conditions" />
+    <meta property="og:image" content="https://runtimeconditions.io/assets/social-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Runtime Conditions logo: declare what your app needs to run." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How it works: Runtime Conditions" />
+    <meta name="twitter:description" content="Follow an app from a line of code to a running app, through the four stages of Runtime Conditions." />
+    <meta name="twitter:image" content="https://runtimeconditions.io/assets/social-card.jpg" />
+    <meta name="twitter:image:alt" content="Runtime Conditions logo: declare what your app needs to run." />
+    <link rel="icon" type="image/svg+xml" href="assets/runtime-conditions-icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/styles.css?v=5" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html"><img class="brand-logo" src="assets/runtime-conditions-logo.svg" width="165" height="56" alt="Runtime Conditions"></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg class="nav-toggle-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="nav-toggle-top" d="M4 7h16"/><path class="nav-toggle-mid" d="M4 12h16"/><path class="nav-toggle-bottom" d="M4 17h16"/></svg><span class="visually-hidden">Menu</span></button>
+        <nav class="top-links" id="site-nav" aria-label="Top links">
+          <a href="start.html" data-tip="Read the guide, from the core ideas to running the demo"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Docs</span></a>
+          <a aria-current="page" href="how-it-works.html" data-tip="See the four stages, from a line of code to a running app"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span>How it works</span></a>
+          <a href="features.html" data-tip="What Runtime Conditions gives developers and platform teams"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Features</span></a>
+          <a href="https://github.com/runtimeconditions/spec/blob/main/docs/sixth-draft.md" data-tip="Read the latest draft of the specification" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><span>Specification</span></a>
+          <a href="https://extensions.runtimeconditions.io/" data-tip="Browse every extension and its Go, Python, TypeScript and Java packages" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Registry</span></a>
+          <a href="community.html" data-tip="Talk to the people building Runtime Conditions"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Community</span></a>
+          <a class="social-link social-github" href="https://github.com/runtimeconditions" data-tip="Browse the Runtime Conditions repositories on GitHub" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="visually-hidden">GitHub</span></a>
+          <a class="social-link social-slack" href="https://cloud-native.slack.com/archives/C0C0R4M65FZ" data-tip="Join the conversation on the CNCF Slack" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path class="slack-red" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path class="slack-blue" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path class="slack-green" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path class="slack-yellow" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg><span class="visually-hidden">Slack</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch theme"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      </div>
+    </header>
+
+    <main class="landing">
+      <section class="l-hero l-page-hero" aria-labelledby="page-title">
+        <div class="l-wrap">
+          <p class="l-eyebrow">How it works</p>
+          <h1 class="l-title" id="page-title">From a line of code to a running app, <span class="l-grad">in four stages.</span></h1>
+          <p class="l-lede">Pick a stage on the road, step through with Next, or press Play and follow the buggy.</p>
+        </div>
+      </section>
+
+      <section class="l-section l-how l-how-page" id="stages" aria-label="The four stages">
+        <div class="l-wrap">
+
+          <div class="stage-explorer">
+            <div class="stage-road">
+              <div class="stage-stops" role="tablist" aria-label="The four stages">
+                <button class="stage-stop" type="button" role="tab" id="stage-tab-1" aria-controls="stage-panel-1" aria-selected="true"><span class="stop-sign"><span class="stop-num">1</span><span class="stop-label">Declare</span></span></button>
+                <button class="stage-stop" type="button" role="tab" id="stage-tab-2" aria-controls="stage-panel-2" aria-selected="false" tabindex="-1"><span class="stop-sign"><span class="stop-num">2</span><span class="stop-label">Generate</span></span></button>
+                <button class="stage-stop" type="button" role="tab" id="stage-tab-3" aria-controls="stage-panel-3" aria-selected="false" tabindex="-1"><span class="stop-sign"><span class="stop-num">3</span><span class="stop-label">Fulfil</span></span></button>
+                <button class="stage-stop" type="button" role="tab" id="stage-tab-4" aria-controls="stage-panel-4" aria-selected="false" tabindex="-1"><span class="stop-sign"><span class="stop-num">4</span><span class="stop-label">Run</span></span></button>
+              </div>
+              <div class="road-buggy" aria-hidden="true"><img src="assets/runtime-conditions-icon.svg" width="140" height="104" alt=""></div>
+            </div>
+
+            <div class="stage-card">
+              <div class="stage-panels">
+                <div class="stage-panel is-active" role="tabpanel" id="stage-panel-1" aria-labelledby="stage-tab-1" tabindex="0">
+                  <div class="stage-copy">
+                    <p class="stage-kicker">Stage 1 of 4 <span class="stage-who">Developer</span></p>
+                    <h3 class="stage-title">Declare what the app needs, in its own code</h3>
+                    <p class="stage-text">The developer adds a few typed declarations using a package for their language. They describe each need, such as an HTTP API or a Redis cache, and the environment variable the app reads it from.</p>
+                    <ul class="stage-points">
+                      <li>Built from generated types, so the compiler checks every field</li>
+                      <li>The calls do nothing when the app runs</li>
+                      <li>The app keeps reading its variables as it always did</li>
+                    </ul>
+                    <a class="stage-more" href="developers.html">Code to profile <span class="arrow" aria-hidden="true"></span></a>
+                  </div>
+                  <div class="stage-visual">
+                    <div class="stage-window">
+                      <div class="stage-window-bar">conditions.go</div>
+<pre>_ = common.<span class="tok-func">Api</span>(
+  common.Http{
+    Spec: &amp;common.Spec{Uri: <span class="tok-string">"catalog://api/default/todos-api"</span>},
+    Operations: common.HttpOperations{
+      {Method: common.MethodGet, Path: <span class="tok-string">"/todos/{id}"</span>},
+    },
+  },
+  env.HttpConfiguration{ <span class="tok-comment">/* read from TODOS_API_URL */</span> },
+)
+
+_ = common.<span class="tok-func">Cache</span>(
+  common.KeyValue{ <span class="tok-comment">/* engine: redis */</span> },
+  env.KeyValueConfiguration{ <span class="tok-comment">/* read from REDIS_URL */</span> },
+)</pre>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stage-panel" role="tabpanel" id="stage-panel-2" aria-labelledby="stage-tab-2" tabindex="0" hidden>
+                  <div class="stage-copy">
+                    <p class="stage-kicker">Stage 2 of 4 <span class="stage-who">rc CLI</span></p>
+                    <h3 class="stage-title">A profiler writes the profile</h3>
+                    <p class="stage-text">The <code>rc</code> CLI reads the source and writes a Runtime Conditions Profile: one YAML file that lists every Condition the app needs. Commit it next to the code, and make it again whenever the code changes.</p>
+                    <ul class="stage-points">
+                      <li>The code is analysed, never executed</li>
+                      <li>The profile holds names, not values or passwords</li>
+                      <li><code>rc profile validate</code> checks it against its extensions</li>
+                    </ul>
+                    <a class="stage-more" href="spec.html">Profile shape <span class="arrow" aria-hidden="true"></span></a>
+                  </div>
+                  <div class="stage-visual">
+                    <div class="stage-window">
+                      <div class="stage-window-bar">Terminal</div>
+<pre><span class="tok-comment">$</span> <span class="tok-command">rc</span> profile generate --dir . --out profile.yaml
+<span class="tok-comment">$</span> <span class="tok-command">rc</span> profile validate profile.yaml</pre>
+                      <div class="stage-window-bar">profile.yaml</div>
+<pre><span class="tok-key">conditions</span>:
+  - <span class="tok-key">name</span>: <span class="tok-value">todos-api</span>
+    <span class="tok-key">kind</span>: <span class="tok-value">api</span>
+    <span class="tok-key">configuration</span>:
+      <span class="tok-key">env</span>: [{ <span class="tok-key">property</span>: <span class="tok-value">baseUrl</span>, <span class="tok-key">name</span>: <span class="tok-value">TODOS_API_URL</span> }]
+  - <span class="tok-key">name</span>: <span class="tok-value">request-cache</span>
+    <span class="tok-key">kind</span>: <span class="tok-value">cache</span>
+    <span class="tok-key">interface</span>: { <span class="tok-key">type</span>: <span class="tok-value">key_value</span>, <span class="tok-key">engine</span>: <span class="tok-value">redis</span> }</pre>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stage-panel" role="tabpanel" id="stage-panel-3" aria-labelledby="stage-tab-3" tabindex="0" hidden>
+                  <div class="stage-copy">
+                    <p class="stage-kicker">Stage 3 of 4 <span class="stage-who">Platform team</span></p>
+                    <h3 class="stage-title">The platform fulfils each Condition</h3>
+                    <p class="stage-text">An adapter for the platform reads the profile and asks the platform's existing tools for each need. In the demo, the adapter runs on Kratix: it checks the API against a catalog and requests a Redis from a Promise.</p>
+                    <ul class="stage-points">
+                      <li>The platform team decides how each need is provided</li>
+                      <li>Anything missing is reported with a reason, before release</li>
+                      <li>The profile is the same on every platform</li>
+                    </ul>
+                    <a class="stage-more" href="platform.html">Adapters <span class="arrow" aria-hidden="true"></span></a>
+                  </div>
+                  <div class="stage-visual">
+                    <div class="stage-console">
+                      <div class="stage-console-head"><span>Adapter</span><strong>Kratix, in the demo</strong></div>
+                      <ul class="stage-rows">
+                        <li class="stage-row" style="--i: 0"><div><strong>Read the profile</strong><small>2 Conditions, already validated</small></div><span class="stage-status"><span class="status-wait">Reading</span><span class="status-done">Done</span></span></li>
+                        <li class="stage-row" style="--i: 1"><div><strong>todos-api</strong><small>GET /todos/{id} checked against the catalog</small></div><span class="stage-status"><span class="status-wait">Checking</span><span class="status-done">API checked</span></span></li>
+                        <li class="stage-row" style="--i: 2"><div><strong>request-cache</strong><small>Requested from the Redis Promise</small></div><span class="stage-status"><span class="status-wait">Creating</span><span class="status-done">Redis created</span></span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stage-panel" role="tabpanel" id="stage-panel-4" aria-labelledby="stage-tab-4" tabindex="0" hidden>
+                  <div class="stage-copy">
+                    <p class="stage-kicker">Stage 4 of 4 <span class="stage-who">Your app</span></p>
+                    <h3 class="stage-title">The app runs with what it asked for</h3>
+                    <p class="stage-text">The adapter fills in each variable the profile names with the address of what was provided, and the app starts. Test and production read the same profile; only the values differ.</p>
+                    <ul class="stage-points">
+                      <li>Each value arrives under the name the app declared</li>
+                      <li>No guessing, and no wiki page to keep up to date</li>
+                      <li>A new need is a code change, reviewed like any other</li>
+                    </ul>
+                    <a class="stage-more" href="demo.html">Run the demo <span class="arrow" aria-hidden="true"></span></a>
+                  </div>
+                  <div class="stage-visual">
+                    <div class="stage-console">
+                      <div class="stage-running">request-logger-http <span>Running</span></div>
+                      <ul class="stage-rows">
+                        <li class="stage-row" style="--i: 0"><div><code>TODOS_API_URL</code><small>for todos-api</small></div><span class="stage-status"><span class="status-wait">Waiting</span><span class="status-done">Provided</span></span></li>
+                        <li class="stage-row" style="--i: 1"><div><code>REDIS_URL</code><small>for request-cache</small></div><span class="stage-status"><span class="status-wait">Waiting</span><span class="status-done">Provided</span></span></li>
+                      </ul>
+                      <p class="stage-envs"><span>Same profile in</span><b>test</b><b>staging</b><b>production</b></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-nav">
+                <button class="stage-btn stage-prev" type="button" disabled><span class="arrow arrow-back" aria-hidden="true"></span><span>Back</span></button>
+                <button class="stage-btn stage-play" type="button" aria-pressed="false" aria-label="Play through the stages"><span class="play-icon" aria-hidden="true"></span><span>Play</span></button>
+                <button class="stage-btn stage-btn-primary stage-next" type="button"><span class="stage-next-label">Next stage</span> <span class="arrow" aria-hidden="true"></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="l-section" id="get-started" aria-labelledby="start-title">
+        <div class="l-wrap">
+          <header class="l-head">
+            <p class="l-eyebrow">Get started</p>
+            <h2 id="start-title">Your first profile in three steps</h2>
+          </header>
+          <ol class="l-steps">
+            <li>
+              <span class="l-step-num">1</span>
+              <h3>Install the rc CLI</h3>
+              <div class="stage-window"><pre><span class="tok-command">brew</span> install runtimeconditions/tools/rc-cli</pre></div>
+              <a class="l-link" href="cli.html">Other ways to install <span class="arrow" aria-hidden="true"></span></a>
+            </li>
+            <li>
+              <span class="l-step-num">2</span>
+              <h3>Declare what your app needs</h3>
+              <div class="stage-window"><pre>_ = common.<span class="tok-func">Cache</span>(common.KeyValue{...},
+  env.KeyValueConfiguration{...})</pre></div>
+              <a class="l-link" href="developers.html">Pick your language <span class="arrow" aria-hidden="true"></span></a>
+            </li>
+            <li>
+              <span class="l-step-num">3</span>
+              <h3>Generate the profile</h3>
+              <div class="stage-window"><pre><span class="tok-command">rc</span> profile generate --dir . --out profile.yaml</pre></div>
+              <a class="l-link" href="spec.html">Read the profile <span class="arrow" aria-hidden="true"></span></a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="l-cta" aria-labelledby="cta-title">
+        <div class="l-wrap l-cta-inner">
+          <div>
+            <h2 id="cta-title">Write down what your app needs, once.</h2>
+            <p>Follow the guide from the core ideas to a working demo on Kratix.</p>
+          </div>
+          <div class="l-actions">
+            <a class="button button-primary button-lg" href="start.html">Read the guide <span class="arrow" aria-hidden="true"></span></a>
+            <a class="button button-lg" href="demo.html">Run the demo</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html"><img src="assets/runtime-conditions-logo.svg" width="141" height="48" alt="Runtime Conditions"></a>
+          <p>A machine-readable way for developers to declare what an app needs to run, so the platform can provide it.</p>
+          <div class="footer-social">
+            <a class="social-link social-github" href="https://github.com/runtimeconditions" aria-label="Runtime Conditions on GitHub" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            <a class="social-link social-slack" href="https://cloud-native.slack.com/archives/C0C0R4M65FZ" aria-label="Runtime Conditions on the CNCF Slack" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path class="slack-red" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path class="slack-blue" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path class="slack-green" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path class="slack-yellow" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Guide">
+          <h2>Guide</h2>
+          <ul>
+            <li><a href="start.html">Start here</a></li>
+            <li><a href="concepts.html">Core concepts</a></li>
+            <li><a href="spec.html">Profile shape</a></li>
+            <li><a href="developers.html">Code to profile</a></li>
+            <li><a href="cli.html">rc CLI</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Project">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="how-it-works.html">How it works</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="https://github.com/runtimeconditions/spec/blob/main/docs/sixth-draft.md" target="_blank" rel="noopener noreferrer">Current draft</a></li>
+            <li><a href="https://extensions.runtimeconditions.io/" target="_blank" rel="noopener noreferrer">Extension registry</a></li>
+            <li><a href="https://github.com/runtimeconditions/rc-demos/blob/main/README.md" target="_blank" rel="noopener noreferrer">Run the demo</a></li>
+            <li><a href="reference.html">Source map</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h2>Community</h2>
+          <ul>
+            <li><a href="community.html">Get involved</a></li>
+            <li><a href="https://github.com/runtimeconditions" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://cloud-native.slack.com/archives/C0C0R4M65FZ" target="_blank" rel="noopener noreferrer">CNCF Slack</a></li>
+            <li><a href="https://github.com/runtimeconditions/runtimeconditions.github.io/issues" target="_blank" rel="noopener noreferrer">Improve this guide</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Runtime Conditions contributors.</span>
+        <span>Runtime Conditions is seeking adoption by an established parent project.</span>
+      </div>
+    </footer>
+    <script src="assets/buggy.js?v=4" defer></script>
+  </body>
+</html>
