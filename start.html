@@ -25,7 +25,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <script src="assets/theme.js"></script>
-    <link rel="stylesheet" href="assets/styles.css?v=5" />
+    <link rel="stylesheet" href="assets/styles.css?v=6" />
   </head>
   <body>
     <header class="site-header">
@@ -75,8 +75,8 @@
           <p class="short">Here is the whole idea in six steps, using the example below.</p>
           <ol class="step-list road">
             <li><span class="step-num">1</span><div><strong>First, your app needs something.</strong><span>Maybe your app calls an HTTP API and a Redis cache.</span></div></li>
-            <li><span class="step-num">2</span><div><strong>With RC: you declare it in your code.</strong><span>A few lines using a package we provide. They do nothing when your app runs.</span></div></li>
-            <li><span class="step-num">3</span><div><strong>A tool reads your code.</strong><span>A profiler for Go, Java, Python, or TypeScript. Your app is never started.</span></div></li>
+            <li><span class="step-num">2</span><div><strong>With RC, you declare it in your code.</strong><span>A few lines using a package we provide. They do nothing when your app runs.</span></div></li>
+            <li><span class="step-num">3</span><div><strong>A tool reads your code.</strong><span>Each supported language has its own profiler. Your app is never started.</span></div></li>
             <li><span class="step-num">4</span><div><strong>Out comes a profile, automatically.</strong><span>A YAML file with names like <code>TODOS_API_URL</code> and <code>REDIS_URL</code>, and no passwords.</span></div></li>
             <li><span class="step-num">5</span><div><strong>The platform team reads it.</strong><span>Now they know what to provide, with no guessing.</span></div></li>
             <li><span class="step-num">6</span><div><strong>And it just works.</strong><span>In the example below, Redis is created, the API is checked, and both URLs reach your app.</span></div></li>
@@ -181,11 +181,11 @@ conditions:
           <h2>Read in order</h2>
           <div class="two-col">
             <div class="mini-card">
-              <h3>First half: what the profile is</h3>
+              <h3>What the profile is</h3>
               <p>Read chapters 1-5 to understand Conditions, profile shape, profiler output, extension vocabulary and packages, and the <code>rc</code> CLI.</p>
             </div>
             <div class="mini-card">
-              <h3>Second half: how it gets used</h3>
+              <h3>How it gets used</h3>
               <p>Read chapters 6-8 to understand platform adapters, the working Kratix demo, and where each source file lives.</p>
             </div>
           </div>

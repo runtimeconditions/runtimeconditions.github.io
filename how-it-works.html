@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How it works: Runtime Conditions</title>
+    <title>How it works | Runtime Conditions</title>
     <meta name="description" content="Follow an app from a line of code to a running app, through the four stages of Runtime Conditions." />
     <link rel="canonical" href="https://runtimeconditions.io/how-it-works.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="How it works: Runtime Conditions" />
+    <meta property="og:title" content="How it works | Runtime Conditions" />
     <meta property="og:description" content="Follow an app from a line of code to a running app, through the four stages of Runtime Conditions." />
     <meta property="og:url" content="https://runtimeconditions.io/how-it-works.html" />
     <meta property="og:site_name" content="Runtime Conditions" />
@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Runtime Conditions logo: declare what your app needs to run." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="How it works: Runtime Conditions" />
+    <meta name="twitter:title" content="How it works | Runtime Conditions" />
     <meta name="twitter:description" content="Follow an app from a line of code to a running app, through the four stages of Runtime Conditions." />
     <meta name="twitter:image" content="https://runtimeconditions.io/assets/social-card.jpg" />
     <meta name="twitter:image:alt" content="Runtime Conditions logo: declare what your app needs to run." />
@@ -25,7 +25,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <script src="assets/theme.js"></script>
-    <link rel="stylesheet" href="assets/styles.css?v=5" />
+    <link rel="stylesheet" href="assets/styles.css?v=6" />
   </head>
   <body>
     <header class="site-header">
@@ -108,7 +108,7 @@ _ = common.<span class="tok-func">Cache</span>(
                   <div class="stage-copy">
                     <p class="stage-kicker">Stage 2 of 4 <span class="stage-who">rc CLI</span></p>
                     <h3 class="stage-title">A profiler writes the profile</h3>
-                    <p class="stage-text">The <code>rc</code> CLI reads the source and writes a Runtime Conditions Profile: one YAML file that lists every Condition the app needs. Commit it next to the code, and make it again whenever the code changes.</p>
+                    <p class="stage-text">The <code>rc</code> CLI reads the source and writes a Runtime Conditions Profile, a single YAML file that lists every Condition the app needs. Commit it next to the code, and make it again whenever the code changes.</p>
                     <ul class="stage-points">
                       <li>The code is analysed, never executed</li>
                       <li>The profile holds names, not values or passwords</li>
@@ -138,7 +138,7 @@ _ = common.<span class="tok-func">Cache</span>(
                   <div class="stage-copy">
                     <p class="stage-kicker">Stage 3 of 4 <span class="stage-who">Platform team</span></p>
                     <h3 class="stage-title">The platform fulfils each Condition</h3>
-                    <p class="stage-text">An adapter for the platform reads the profile and asks the platform's existing tools for each need. In the demo, the adapter runs on Kratix: it checks the API against a catalog and requests a Redis from a Promise.</p>
+                    <p class="stage-text">An adapter for the platform reads the profile and asks the platform's existing tools for each need. In the demo, the adapter runs on Kratix. It checks the API against a catalog and requests a Redis from a Promise.</p>
                     <ul class="stage-points">
                       <li>The platform team decides how each need is provided</li>
                       <li>Anything missing is reported with a reason, before release</li>

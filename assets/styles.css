@@ -1780,50 +1780,6 @@ td.cmds {
   100% { rotate: 0deg; }
 }
 
-/* What it works with */
-.l-strip {
-  border-block: 1px solid var(--line);
-  background: var(--surface);
-  padding: 22px 0;
-}
-
-.l-strip-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px 40px;
-}
-
-.l-strip-inner > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-
-.l-strip-label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 760;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.l-strip-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.l-strip-items > span {
-  padding: 4px 11px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--bg);
-  font-size: 14px;
-  font-weight: 650;
-}
-
 /* ------------------------------------------------------------------
    How it works: four stages on a road
    ------------------------------------------------------------------ */
@@ -2374,11 +2330,20 @@ td.cmds {
    ------------------------------------------------------------------ */
 
 .l-why {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 56px;
+  gap: 40px;
   margin-bottom: 48px;
+}
+
+.l-why-copy {
+  max-width: 780px;
+  text-align: center;
+}
+
+.l-why-copy .l-actions {
+  justify-content: center;
 }
 
 .l-why-copy p {
@@ -2388,6 +2353,8 @@ td.cmds {
 }
 
 .l-why-figure {
+  width: 100%;
+  max-width: 1040px;
   margin: 0;
 }
 
@@ -2545,9 +2512,10 @@ td.cmds {
 
 .l-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
-  margin: 0;
+  max-width: 860px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -2831,8 +2799,7 @@ td.cmds {
 }
 
 @media (max-width: 960px) {
-  .l-hero-grid,
-  .l-why {
+  .l-hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2845,8 +2812,7 @@ td.cmds {
     gap: 28px;
   }
 
-  .l-cards-3,
-  .l-steps {
+  .l-cards-3 {
     grid-template-columns: minmax(0, 1fr);
   }
 }

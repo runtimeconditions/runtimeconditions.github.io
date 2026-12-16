@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Runtime Conditions: declare what your app needs to run</title>
+    <title>Runtime Conditions | Declare what your app needs to run</title>
     <meta name="description" content="Runtime Conditions is an open, machine-readable way to describe what an app needs to run, so the platform can provide it." />
     <link rel="canonical" href="https://runtimeconditions.io/" />
     <meta property="og:type" content="website" />
@@ -25,7 +25,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <script src="assets/theme.js"></script>
-    <link rel="stylesheet" href="assets/styles.css?v=5" />
+    <link rel="stylesheet" href="assets/styles.css?v=6" />
   </head>
   <body>
     <header class="site-header">
@@ -58,9 +58,9 @@
               <a class="button button-lg" href="how-it-works.html">See how it works</a>
             </div>
             <ul class="l-ticks">
-              <li>Profilers for Go, Java, Python and TypeScript</li>
-              <li>Never runs your app</li>
-              <li>No secrets in the profile</li>
+              <li>Profilers for multiple coding languages</li>
+              <li>Plugs into the platform tools you already run</li>
+              <li>Open specification, not tied to any vendor</li>
             </ul>
           </div>
 
@@ -85,28 +85,20 @@
         </div>
       </section>
 
-      <section class="l-strip" aria-label="What Runtime Conditions works with">
-        <div class="l-wrap l-strip-inner">
-          <div><span class="l-strip-label">Declare in</span><span class="l-strip-items"><span>Go</span><span>Java</span><span>Python</span><span>TypeScript</span></span></div>
-          <div><span class="l-strip-label">Profile and validate with</span><span class="l-strip-items"><span>the <code>rc</code> CLI</span></span></div>
-          <div><span class="l-strip-label">Fulfil on</span><span class="l-strip-items"><span>Kratix, in the demo</span><span>any platform, through an adapter</span></span></div>
-        </div>
-      </section>
-
       <section class="l-section" id="audiences" aria-labelledby="aud-title">
         <div class="l-wrap">
           <header class="l-head">
             <p class="l-eyebrow">Choose your path</p>
             <h2 id="aud-title">Built for both sides of the handoff</h2>
-            <p>A profile is demand: what the app needs. Fulfilment is the platform's job. Each team works on its own side, and the profile sits in the middle.</p>
+            <p>A profile describes what an app needs, and the platform decides how to provide it. Developers and platform teams work from the same clear record, so every conversation starts from facts instead of guesswork.</p>
           </header>
           <div class="l-cards l-cards-3">
             <article class="l-card">
               <span class="l-card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
               <h3>Application developers</h3>
-              <p>Say what your app needs where you already work: in its code. Stop explaining it again for every new environment.</p>
+              <p>Say what your app needs right in its code, where you already work. Stop explaining it again for every new environment.</p>
               <ul>
-                <li>Typed packages for four languages</li>
+                <li>Typed packages from your language's own package manager</li>
                 <li>One command to generate the profile</li>
                 <li>No platform knowledge needed</li>
               </ul>
@@ -115,21 +107,21 @@
             <article class="l-card">
               <span class="l-card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></span>
               <h3>Platform teams</h3>
-              <p>Get a complete, checked list of what each app needs, and decide how your platform provides it.</p>
+              <p>Get a complete, validated list of what each app needs, and decide how your platform provides it.</p>
               <ul>
                 <li>Adapters call the tools you already run</li>
                 <li>Gaps are caught before deployment</li>
-                <li>Change providers without touching apps</li>
+                <li>Move a cache or database to a new provider without changing app code</li>
               </ul>
-              <a class="l-link" href="platform.html">Adapters <span class="arrow" aria-hidden="true"></span></a>
+              <a class="l-link" href="platform.html">Platform Adapters <span class="arrow" aria-hidden="true"></span></a>
             </article>
             <article class="l-card">
               <span class="l-card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
               <h3>Extension authors</h3>
-              <p>Add the words a profile can use for your service or domain, with the schema that checks them.</p>
+              <p>Add the vocabulary a profile can use for your service or domain, validated against your own custom schema.</p>
               <ul>
                 <li>YAML definitions with JSON Schema</li>
-                <li>Binding packages for every language</li>
+                <li>Auto-generated binding packages for all supported languages</li>
                 <li>Published in the extension registry</li>
               </ul>
               <a class="l-link" href="extensions.html">Extensions <span class="arrow" aria-hidden="true"></span></a>
@@ -192,7 +184,7 @@
         <div class="l-wrap l-cta-inner">
           <div>
             <h2 id="cta-title">Write down what your app needs, once.</h2>
-            <p>Follow the guide from the core ideas to a working demo on Kratix.</p>
+            <p>Follow the guide from the core ideas to a working demo.</p>
           </div>
           <div class="l-actions">
             <a class="button button-primary button-lg" href="start.html">Read the guide <span class="arrow" aria-hidden="true"></span></a>
