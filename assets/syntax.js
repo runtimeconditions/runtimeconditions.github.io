@@ -102,12 +102,21 @@
   const highlightShell = (raw) => {
     const protectedTokens = protectTokens(escapeHtml(raw), [
       [/(&lt;[^&]+&gt;)/g, "tok-value"],
-      [/(\\\s*)$/gm, "tok-comment"],
+      [/(\\[ \t]*)$/gm, "tok-comment"],
+      // A flag, such as -f or --out, at the start of a word.
+      [/(?<=^|\s)--?[A-Za-z][\w.-]*(?:=[^\s@]*)?/gm, "tok-flag"],
     ]);
-    const highlighted = protectedTokens.text.replace(
-      /^(\s*)([A-Za-z0-9_./-]+)/gm,
-      '$1<span class="tok-command">$2</span>',
-    );
+    // The first word of a line is a command, unless the line goes on with the command of the line
+    // before it, after a "\" at the end of that line.
+    const rawLines = raw.split("\n");
+    const highlighted = protectedTokens.text
+      .split("\n")
+      .map((line, index) =>
+        index > 0 && /\\[ \t]*$/.test(rawLines[index - 1])
+          ? line
+          : line.replace(/^(\s*)([A-Za-z0-9_./-]+)/, '$1<span class="tok-command">$2</span>'),
+      )
+      .join("\n");
     return protectedTokens.restore(highlighted);
   };
 

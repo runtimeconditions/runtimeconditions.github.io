@@ -40,6 +40,11 @@
   if (saved) root.dataset.theme = saved;
 
   document.addEventListener("DOMContentLoaded", () => {
+    // The CSS keeps links and the focus below the sticky header, so it needs the header height.
+    const header = document.querySelector(".site-header");
+    if (header && "ResizeObserver" in window) {
+      new ResizeObserver(() => root.style.setProperty("--site-header-height", `${header.offsetHeight}px`)).observe(header);
+    }
     const links = document.querySelector(".top-links");
     if (!links) return;
     const button = document.createElement("button");

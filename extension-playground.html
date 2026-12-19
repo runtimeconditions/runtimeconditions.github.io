@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extension Playground | Runtime Conditions</title>
+    <meta name="description" content="Turn a Kratix Promise, a Crossplane XRD or a CRD into a Runtime Conditions extension, then turn a Condition into a platform resource, in your browser." />
+    <link rel="icon" type="image/svg+xml" href="assets/runtime-conditions-icon.svg" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/extension-playground.css" />
+    <script src="assets/theme.js"></script>
+    <script src="assets/syntax.js" defer></script>
+    <script type="module" src="assets/extension-playground.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html"><img class="brand-logo" src="assets/runtime-conditions-logo.svg" width="165" height="56" alt="Runtime Conditions"></a>
+        <nav class="top-links" aria-label="Top links">
+          <a href="#api" data-view-link="api">Generate</a>
+          <a href="#condition" data-view-link="condition">Condition to resource</a>
+          <a href="#check" data-view-link="check">How to check</a>
+          <a href="extensions.html">Extensions</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="playground extension-playground">
+      <h1 class="visually-hidden">Extension Playground</h1>
+      <noscript><p>Enable JavaScript to use the playground in your browser.</p></noscript>
+
+      <div class="extension-playground-flow extension-playground-flow-generate" data-view="api">
+        <section class="extension-playground-step" aria-labelledby="step-api">
+          <h2 id="step-api" tabindex="-1">1. Platform API</h2>
+          <p class="short">Pick an example, or paste your own Promise, XRD or CRD.</p>
+          <p class="extension-playground-line" id="api-status" role="status"></p>
+          <div class="extension-playground-examples" role="group" aria-label="Examples" id="examples"></div>
+
+          <form id="generate-form" novalidate>
+            <fieldset class="playground-fields">
+              <div class="playground-panel has-settings">
+                <div class="example-title">
+                  <label for="api-source" id="api-source-title">Promise, XRD or CRD (YAML)</label>
+                  <div class="extension-playground-tools">
+                    <button type="button" class="open-button" id="open-api" data-open="api-source" aria-labelledby="open-api api-source-title" title="Open in a new tab"><span class="visually-hidden">Open in a new tab</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></button>
+                    <button type="button" id="copy-api" data-copy="api-source" aria-labelledby="copy-api api-source-title" class="copy-button" title="Copy"><span class="visually-hidden copy-label">Copy</span><svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M3.5 10.5h-.5A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h5A1.5 1.5 0 0 1 9.5 3v.5"/></svg><svg class="copied-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></button>
+                    <details class="extension-playground-settings" id="generate-settings">
+                      <summary>Options</summary>
+                      <div class="extension-playground-options">
+                        <label for="id-prefix">
+                          Extension ID prefix
+                          <input id="id-prefix" value="https://platform.example.com/extensions" required spellcheck="false" autocapitalize="off" />
+                        </label>
+                        <label for="extension-version">
+                          Version
+                          <input id="extension-version" placeholder="from the Promise version label; needed for an XRD or a CRD" spellcheck="false" autocapitalize="off" />
+                        </label>
+                        <label for="extension-kind">
+                          Kind (optional)
+                          <input id="extension-kind" placeholder="from the input" spellcheck="false" autocapitalize="off" />
+                        </label>
+                        <label for="renames">
+                          Rename fields (optional)
+                          <input id="renames" placeholder="commas between them, such as type=cacheType, size=cacheSize" spellcheck="false" autocapitalize="off" />
+                        </label>
+                      </div>
+                    </details>
+                    <button type="submit" class="extension-playground-run" id="generate" disabled>Generate</button>
+                  </div>
+                </div>
+                <div class="playground-editor">
+                  <pre class="playground-highlight" aria-hidden="true"><code id="api-highlight"></code></pre>
+                  <textarea id="api-source" required spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="Paste a Kratix Promise, a Crossplane XRD or a Kubernetes CRD here."></textarea>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+
+        <section class="extension-playground-step" aria-labelledby="step-extension">
+          <div class="extension-playground-step-head">
+            <h2 id="step-extension">2. Generated extension</h2>
+            <details class="extension-playground-settings extension-playground-warnings" id="extension-warnings" hidden>
+              <summary>Warnings <span class="extension-playground-count" id="extension-warnings-count"></span></summary>
+              <div class="extension-playground-dropdown" role="region" aria-label="Warnings">
+                <p id="extension-warnings-intro"></p>
+                <ul></ul>
+              </div>
+            </details>
+            <details class="extension-playground-settings" id="extension-details" hidden>
+              <summary>Details</summary>
+              <div class="extension-playground-dropdown" role="region" aria-label="Details">
+                <dl class="extension-playground-summary">
+                  <div><dt>Kind</dt><dd id="extension-kind-value"></dd></div>
+                  <div><dt>Interface types</dt><dd id="extension-types"></dd></div>
+                  <div><dt>Version</dt><dd id="extension-version-value"></dd></div>
+                  <div><dt>ID</dt><dd id="extension-id"></dd></div>
+                </dl>
+              </div>
+            </details>
+          </div>
+          <p class="short">The extension files. Details shows the kind, version and ID.</p>
+          <p class="extension-playground-line" id="generate-status" role="status"></p>
+          <p class="short extension-playground-empty" id="extension-empty">Paste a Promise, XRD or CRD in step 1, then select Generate to see the extension here.</p>
+          <div id="extension-result" hidden>
+            <div class="extension-playground-file-controls">
+              <label for="extension-choice" id="extension-choice-label" hidden>
+                <span class="visually-hidden">Extension</span>
+                <select id="extension-choice"></select>
+              </label>
+              <div class="tab-list" role="tablist" aria-label="Generated files" id="file-tabs"></div>
+            </div>
+            <div class="playground-panel has-settings" id="file-panel" role="tabpanel">
+              <div class="example-title">
+                <h3 id="file-heading"></h3>
+                <div class="extension-playground-tools">
+                  <button type="button" class="open-button" id="open-file" data-open="file-yaml" aria-labelledby="open-file file-heading" title="Open in a new tab"><span class="visually-hidden">Open in a new tab</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></button>
+                  <button type="button" id="copy-file" data-copy="file-yaml" aria-labelledby="copy-file file-heading" class="copy-button" title="Copy"><span class="visually-hidden copy-label">Copy</span><svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M3.5 10.5h-.5A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h5A1.5 1.5 0 0 1 9.5 3v.5"/></svg><svg class="copied-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></button>
+                </div>
+              </div>
+              <pre class="playground-output" role="region" aria-labelledby="file-heading" tabindex="0"><code id="file-yaml"></code></pre>
+            </div>
+          </div>
+          <div class="extension-playground-error" id="generate-error" role="alert" tabindex="0"></div>
+        </section>
+
+      </div>
+
+      <form class="extension-playground-flow extension-playground-flow-three" id="adapt-form" data-view="condition" hidden novalidate>
+        <section class="extension-playground-step" aria-labelledby="step-condition">
+          <h2 id="step-condition" tabindex="-1">3. Condition</h2>
+          <p class="short">Write what your app needs as Conditions in a Profile. Import makes a starter Profile from the extension of the Generate page.</p>
+          <p class="extension-playground-line" id="import-status" role="status"></p>
+          <div class="playground-panel has-settings extension-playground-profile-panel">
+            <div class="example-title">
+              <label for="profile-source" id="profile-source-title">Profile (YAML)</label>
+              <div class="extension-playground-tools">
+                <button type="button" class="extension-playground-run" id="import-extension" title="Import from Platform API">Import<span class="visually-hidden"> from Platform API</span></button>
+                <button type="button" class="open-button" id="open-profile" data-open="profile-source" aria-labelledby="open-profile profile-source-title" title="Open in a new tab"><span class="visually-hidden">Open in a new tab</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></button>
+                <button type="button" id="copy-profile" data-copy="profile-source" aria-labelledby="copy-profile profile-source-title" class="copy-button" title="Copy"><span class="visually-hidden copy-label">Copy</span><svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M3.5 10.5h-.5A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h5A1.5 1.5 0 0 1 9.5 3v.5"/></svg><svg class="copied-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></button>
+              </div>
+            </div>
+            <div class="playground-editor">
+              <pre class="playground-highlight" aria-hidden="true"><code id="profile-highlight"></code></pre>
+              <textarea id="profile-source" required spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="Select Import to get a starter Profile from the Generate page, or paste your own Profile."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="extension-playground-step" aria-labelledby="step-adapter">
+          <h2 id="step-adapter">4. Adapter</h2>
+          <p class="short">The adapter finds the <code>adapter.yaml</code> for the kind of each Condition. It copies the Condition into the resource that file names, then checks it.</p>
+          <p class="extension-playground-line" id="adapter-status"></p>
+          <div class="playground-panel has-settings extension-playground-adapter-panel">
+            <div class="example-title">
+              <h3 id="adapter-heading">adapter.yaml</h3>
+              <div class="extension-playground-tools">
+                <button type="button" class="open-button" id="open-adapter" data-open="adapter-yaml" aria-labelledby="open-adapter adapter-heading" title="Open in a new tab"><span class="visually-hidden">Open in a new tab</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></button>
+                <button type="button" id="copy-adapter" data-copy="adapter-yaml" aria-labelledby="copy-adapter adapter-heading" class="copy-button" title="Copy"><span class="visually-hidden copy-label">Copy</span><svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M3.5 10.5h-.5A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h5A1.5 1.5 0 0 1 9.5 3v.5"/></svg><svg class="copied-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></button>
+                <details class="extension-playground-settings" id="adapt-settings">
+                  <summary>Options</summary>
+                  <div class="extension-playground-options">
+                    <label for="namespace">
+                      Namespace (optional)
+                      <input id="namespace" placeholder="none" spellcheck="false" autocapitalize="off" />
+                    </label>
+                  </div>
+                </details>
+                <button type="submit" class="extension-playground-run" id="adapt" disabled>Adapt</button>
+              </div>
+            </div>
+            <pre class="playground-output" role="region" aria-labelledby="adapter-heading" tabindex="0"><code id="adapter-yaml"></code></pre>
+          </div>
+        </section>
+
+        <section class="extension-playground-step" aria-labelledby="step-resources">
+          <h2 id="step-resources">5. Platform resources</h2>
+          <p class="short">What the adapter writes for each Condition: a Kratix request, a Crossplane XR or a resource of the CRD, ready for kubectl apply.</p>
+          <p class="extension-playground-line" id="resources-status" role="status"></p>
+          <div class="playground-panel has-settings extension-playground-resources-panel">
+            <div class="example-title">
+              <h3 id="resources-heading">Platform resources</h3>
+              <div class="extension-playground-tools">
+                <details class="extension-playground-settings extension-playground-warnings" id="adapt-notes" hidden>
+                  <summary>Notes <span class="extension-playground-count" id="adapt-notes-count"></span></summary>
+                  <div class="extension-playground-dropdown extension-playground-details" id="adapt-details" role="region" aria-label="Notes"></div>
+                </details>
+                <button type="button" class="open-button" id="open-resources" data-open="resources-yaml" aria-labelledby="open-resources resources-heading" title="Open in a new tab"><span class="visually-hidden">Open in a new tab</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></button>
+                <button type="button" id="copy-resources" data-copy="resources-yaml" aria-labelledby="copy-resources resources-heading" class="copy-button" title="Copy"><span class="visually-hidden copy-label">Copy</span><svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M3.5 10.5h-.5A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h5A1.5 1.5 0 0 1 9.5 3v.5"/></svg><svg class="copied-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></button>
+              </div>
+            </div>
+            <pre class="playground-output" role="region" aria-labelledby="resources-heading" tabindex="0"><code id="resources-yaml"></code></pre>
+            <div class="extension-playground-error" id="adapt-error" role="alert" tabindex="0"></div>
+          </div>
+        </section>
+      </form>
+
+      <div class="extension-playground-check" data-view="check" hidden>
+        <section class="extension-playground-step" aria-labelledby="step-local">
+          <h2 id="step-local" tabindex="-1">Check it fully on your machine</h2>
+          <p class="short">The browser runs most checks, but not all of them. On your machine, the extension-generator and extension-adapter commands run every check, and your cluster runs its own checks too. The commands below use what you entered on the Generate and Condition to resource pages, and they change when you change it.</p>
+          <div class="note extension-playground-skipped" id="skipped-checks" hidden>
+            <p><strong>Not checked in the browser</strong></p>
+            <ul id="skipped-list"></ul>
+            <p class="short" id="module-version"></p>
+          </div>
+          <p class="short">First save your Promise, XRD or CRD as <code>platform-api.yaml</code> and the Profile from step 3 as <code>profile.yaml</code>, in one folder. Then run the commands in that folder. You need <a href="https://go.dev/dl/" target="_blank" rel="noopener noreferrer">Go</a>, the <a href="cli.html#get-rc">rc CLI</a> and, for the last step, <a href="https://kubernetes.io/docs/tasks/tools/" target="_blank" rel="noopener noreferrer">kubectl</a> with access to a cluster. A recent Go gets the Go version that the tools need by itself. The first run takes a few minutes, because Go downloads the Kubernetes libraries.</p>
+
+          <div class="example extension-playground-command">
+            <div class="example-title"><h3 id="command-generate-title">Make the extension</h3><button type="button" id="copy-generate" data-copy="command-generate" aria-labelledby="copy-generate command-generate-title" class="copy-button" title="Copy"><span class="visually-hidden copy-label">Copy</span><svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M3.5 10.5h-.5A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h5A1.5 1.5 0 0 1 9.5 3v.5"/></svg><svg class="copied-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></button></div>
+            <pre role="region" aria-labelledby="command-generate-title" tabindex="0"><code id="command-generate"></code></pre>
+          </div>
+          <p class="short">This writes the extension, <code>adapter.yaml</code> and <code>kubernetes-schema.yaml</code> into the <code>extensions</code> folder. It also checks the Kubernetes rules for the schema.</p>
+
+          <div class="example extension-playground-command">
+            <div class="example-title"><h3 id="command-validate-title">Check the Profile</h3><button type="button" id="copy-validate" data-copy="command-validate" aria-labelledby="copy-validate command-validate-title" class="copy-button" title="Copy"><span class="visually-hidden copy-label">Copy</span><svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M3.5 10.5h-.5A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h5A1.5 1.5 0 0 1 9.5 3v.5"/></svg><svg class="copied-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></button></div>
+            <pre role="region" aria-labelledby="command-validate-title" tabindex="0"><code id="command-validate"></code></pre>
+          </div>
+          <p class="short">This checks the Profile against the extension with <a href="cli.html#get-rc">rc</a>.</p>
+
+          <div class="example extension-playground-command">
+            <div class="example-title"><h3 id="command-adapt-title">Make the platform resources</h3><button type="button" id="copy-adapt" data-copy="command-adapt" aria-labelledby="copy-adapt command-adapt-title" class="copy-button" title="Copy"><span class="visually-hidden copy-label">Copy</span><svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M3.5 10.5h-.5A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h5A1.5 1.5 0 0 1 9.5 3v.5"/></svg><svg class="copied-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></button></div>
+            <pre role="region" aria-labelledby="command-adapt-title" tabindex="0"><code id="command-adapt"></code></pre>
+          </div>
+          <p class="short">This writes the resources into <code>platform-resources.yaml</code>. Before it writes a resource, it checks it with the code of the Kubernetes API server, CEL rules included.</p>
+
+          <div class="example extension-playground-command">
+            <div class="example-title"><h3 id="command-cluster-title">Check the resources on your cluster</h3><button type="button" id="copy-cluster" data-copy="command-cluster" aria-labelledby="copy-cluster command-cluster-title" class="copy-button" title="Copy"><span class="visually-hidden copy-label">Copy</span><svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M3.5 10.5h-.5A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h5A1.5 1.5 0 0 1 9.5 3v.5"/></svg><svg class="copied-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></button></div>
+            <pre role="region" aria-labelledby="command-cluster-title" tabindex="0"><code id="command-cluster"></code></pre>
+          </div>
+          <p class="short">Run this on a cluster where the Promise, XRD or CRD is installed. The cluster runs all its checks, such as CEL rules, formats and default values, but it changes nothing. If you set a namespace, it must exist on the cluster.</p>
+        </section>
+      </div>
+      <p class="visually-hidden" id="copy-status" role="status"></p>
+      <p class="visually-hidden" id="source-map-help">Select a line, or use the Up and Down arrow keys and Enter, to show where it comes from. Escape clears it.</p>
+      <p class="visually-hidden" id="source-line" role="status"></p>
+    </main>
+  </body>
+</html>

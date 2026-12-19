@@ -78,6 +78,8 @@
 }
 
 .theme-toggle {
+  /* Its tooltip is placed against the toggle, not against the header. */
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -120,6 +122,15 @@
 
 html {
   scroll-behavior: smooth;
+  /* A link to a heading, or a control that gets the focus, stops below the sticky header.
+     theme.js keeps --site-header-height up to date. */
+  scroll-padding-top: calc(var(--site-header-height, 84px) + 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -370,15 +381,32 @@ a:hover {
 
 .sidebar {
   position: sticky;
-  /* Below the sticky header, which is about 83px tall with the logo. */
-  top: 100px;
-  max-height: calc(100vh - 116px);
+  /* Below the sticky header. */
+  top: calc(var(--site-header-height, 84px) + 16px);
+  max-height: calc(100vh - var(--site-header-height, 84px) - 32px);
   overflow-y: auto;
   align-self: start;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   padding: 14px;
+}
+
+/* On a narrow or short screen the header would take too much of the screen, so it scrolls away
+   with the page. */
+@media (max-width: 920px), (max-height: 500px) {
+  html {
+    scroll-padding-top: 8px;
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .sidebar {
+    top: 16px;
+    max-height: calc(100vh - 32px);
+  }
 }
 
 .sidebar-title {
@@ -540,6 +568,10 @@ pre .tok-command {
   color: var(--code-func);
 }
 
+pre .tok-flag {
+  color: var(--code-key);
+}
+
 code {
   font-family:
     "SFMono-Regular", Consolas, "Liberation Mono", Menlo, ui-monospace, monospace;
@@ -553,6 +585,8 @@ code {
   /* Highlighted words in a sentence keep the sentence's font; only code blocks use the monospace face. */
   font-family: inherit;
   font-size: inherit;
+  /* A long name breaks when it does not fit on the line, so a narrow page does not scroll sideways. */
+  overflow-wrap: break-word;
 }
 
 .note {
@@ -1182,6 +1216,18 @@ td.cmds {
   background: var(--surface);
   color: var(--ink);
   font: inherit;
+}
+
+/* Placeholders are as easy to read as other quiet text. A lighter weight tells them from a value. */
+.playground input::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.playground-editor textarea::placeholder {
+  color: var(--code-comment);
+  opacity: 1;
 }
 
 .playground .tab-list {

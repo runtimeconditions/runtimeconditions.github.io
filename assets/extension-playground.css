@@ -1,0 +1,1151 @@
+/* Styles of the Extension Playground page only. The page loads them after styles.css. */
+
+/* Line numbers at the left of the code boxes. They scroll up and down with the code, and the code
+   passes under them when it scrolls sideways. */
+.has-line-numbers {
+  --line-number-width: calc(var(--line-number-digits, 1) * 1ch + 20px);
+}
+
+.playground-output-box {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.playground-output-box > .playground-output {
+  flex: 1;
+  min-width: 0;
+}
+
+.has-line-numbers :is(textarea, .playground-highlight, .playground-output) {
+  padding-left: calc(var(--line-number-width) + 12px);
+}
+
+.line-numbers {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--line-number-width);
+  overflow: hidden;
+  border-right: 1px solid color-mix(in srgb, var(--code-ink) 14%, transparent);
+  background: var(--code-bg);
+  color: var(--code-comment);
+  font: 13px / 1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+}
+
+.line-numbers > div {
+  padding: 16px 10px 16px 0;
+}
+
+/* Bands over the lines of a code box: the lines that a picked line comes from, the picked line, the
+   line of the keyboard cursor and the line under the pointer. They lie over the text, so they also
+   show when an editor shows plain text; the fill is light so that the text keeps its contrast, and
+   a bar and two thin lines mark the edges. The code boxes are dark in both themes. */
+.playground-bands {
+  --band: var(--code-string);
+  position: absolute;
+  left: var(--line-number-width, 0px);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.playground-band {
+  position: absolute;
+  right: 0;
+  left: 0;
+}
+
+.playground-band.is-source {
+  border-left: 3px solid var(--band);
+  background: color-mix(in srgb, var(--band) 8%, transparent);
+  box-shadow:
+    inset 0 1px color-mix(in srgb, var(--band) 70%, transparent),
+    inset 0 -1px color-mix(in srgb, var(--band) 70%, transparent);
+  animation: playground-band-in 0.2s ease-out;
+}
+
+.playground-band.is-from {
+  border-left: 3px solid color-mix(in srgb, var(--band) 60%, transparent);
+  background: color-mix(in srgb, var(--band) 5%, transparent);
+}
+
+.playground-band.is-hover {
+  border-left: 2px solid color-mix(in srgb, var(--code-ink) 35%, transparent);
+  box-shadow: inset 0 -1px color-mix(in srgb, var(--code-ink) 55%, transparent);
+}
+
+.playground-band.is-cursor {
+  outline: 1px solid var(--code-ink);
+  outline-offset: -1px;
+}
+
+/* The keyboard cursor shows only while the box has the keyboard focus. */
+.playground-output-box:not(:has(> .playground-output:focus-visible)) .playground-band.is-cursor {
+  display: none;
+}
+
+.playground-output.is-over-link {
+  cursor: pointer;
+}
+
+/* The buttons that say how many bands are above or below the lines that show. They sit at the
+   right edge of the box, over the code, which is dark in both themes. */
+.playground-band-marks {
+  position: absolute;
+  left: var(--line-number-width, 0px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.playground-band-more {
+  position: absolute;
+  right: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--band, var(--code-string));
+  border-radius: 999px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font: 600 12px / 1.4 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  --band: var(--code-string);
+}
+
+/* The buttons sit in the line numbers at the left, so they never hide code. */
+.playground-band-more.is-above,
+.playground-band-more.is-below {
+  right: auto;
+  left: calc(2px - var(--line-number-width, 0px));
+  max-width: calc(var(--line-number-width, 0px) - 4px);
+  padding: 0 3px;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.playground-band-more.is-above {
+  top: 4px;
+}
+
+.playground-band-more.is-below {
+  bottom: 4px;
+}
+
+.playground-band-more[hidden] {
+  display: none;
+}
+
+.playground-band-more:hover {
+  background: color-mix(in srgb, var(--code-string) 18%, var(--code-bg));
+}
+
+.playground-band-more:focus-visible {
+  outline: 2px solid var(--code-ink);
+  outline-offset: 2px;
+}
+
+@keyframes playground-band-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playground-band.is-source {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .playground-band:is(.is-source, .is-from, .is-hover, .is-cursor) {
+    forced-color-adjust: none;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .playground-band.is-source {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .playground-band.is-from {
+    outline: 2px dashed Highlight;
+    outline-offset: -2px;
+  }
+
+  .playground-band.is-cursor {
+    outline: 1px dashed CanvasText;
+  }
+
+  .playground-band.is-hover {
+    border-bottom: 1px solid LinkText;
+  }
+
+  .playground-band-more {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .playground-band-more:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Extension Playground: Promise or XRD to extension, then Condition to platform resource. */
+.extension-playground {
+  --code-pane-min: clamp(14rem, 42vh, 28rem);
+  --code-pane-max: clamp(18rem, 60vh, 36rem);
+}
+
+/* The page uses the whole width of the window, so the header does too, with the same side space. */
+.site-header .header-inner {
+  max-width: none;
+  padding-inline: clamp(14px, 3vw, 40px);
+}
+
+/* A view heading takes the focus when the view changes, so that screen readers read it. It is not
+   a control, so it shows no focus ring. */
+.extension-playground h2[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.extension-playground [hidden] {
+  display: none;
+}
+
+.extension-playground-step {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.extension-playground-step h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.extension-playground-step > .short {
+  max-width: 760px;
+}
+
+.extension-playground {
+  padding-top: clamp(16px, 3vw, 32px);
+}
+
+/* Only one view (Generate, Condition to resource, How to check) shows at a time. */
+.extension-playground [data-view][hidden] {
+  display: none;
+}
+
+.top-links a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.extension-playground-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.extension-playground-flow .extension-playground-step {
+  min-width: 0;
+  margin-top: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.extension-playground-flow .extension-playground-step h2 {
+  font-size: 20px;
+}
+
+/* Each box header holds its title on the left and its buttons on the right: Copy, a dropdown
+   (Options or Details) and the run button (Generate or Adapt). */
+.extension-playground .playground-panel > .example-title,
+.extension-playground-step-head {
+  position: relative;
+  flex-wrap: wrap;
+}
+
+/* The title keeps at least 12rem; when the buttons do not fit next to it, they go to the next line. */
+.extension-playground .playground-panel > .example-title > :is(label, h3) {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.extension-playground-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.extension-playground .playground-panel > .example-title button,
+.extension-playground-settings summary {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.extension-playground .playground-panel > .example-title button:hover {
+  border-color: var(--accent);
+}
+
+.extension-playground .playground-panel > .example-title .extension-playground-run {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 760;
+}
+
+/* A box with a dropdown lets the dropdown show over the code under it. */
+.extension-playground .playground-panel.has-settings {
+  overflow: visible;
+}
+
+/* Round the bottom corners of the code. The editor and the line number box clip to them; the
+   output itself keeps scrolling. */
+.has-settings :is(.playground-editor, .playground-output-box) {
+  overflow: hidden;
+  border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+}
+
+.extension-playground-step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.extension-playground-step-head h2 {
+  margin: 0 auto 0 0;
+}
+
+/* The headings of steps 1 and 2 are as tall as the dropdown buttons beside the heading of step 2,
+   so that the buttons do not make the first row taller when they show. */
+.extension-playground-flow-generate .extension-playground-step h2 {
+  line-height: 1.45;
+}
+
+.extension-playground-flow-generate .extension-playground-step-head {
+  align-items: center;
+}
+
+.extension-playground-step-head summary {
+  font-size: 13px;
+  font-weight: 760;
+}
+
+.extension-playground-settings summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  user-select: none;
+}
+
+.extension-playground-settings summary::-webkit-details-marker {
+  display: none;
+}
+
+.extension-playground-settings summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.extension-playground-settings[open] summary::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.extension-playground-settings summary:hover,
+.extension-playground-settings[open] summary {
+  border-color: var(--accent);
+}
+
+/* The dropdown opens under the header, as wide as the box. */
+.extension-playground .extension-playground-settings > :is(.extension-playground-options, .extension-playground-summary, .extension-playground-dropdown) {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 8px;
+  left: 8px;
+  z-index: 10;
+  margin: 0;
+  padding: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(11, 19, 21, 0.22);
+  font-size: 1rem;
+  font-weight: 400;
+  /* The page caps the height to the space that the card has, so a dropdown is never cut off. */
+  overflow: auto;
+}
+
+/* With more room above than below, the dropdown opens upward. */
+.extension-playground .extension-playground-settings.opens-up > :not(summary) {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.extension-playground-dropdown:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* The Details list has one column, like the other dropdowns. */
+.extension-playground-dropdown > .extension-playground-summary {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+
+.extension-playground-flow .playground-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.extension-playground-empty {
+  text-align: center;
+}
+
+/* The warnings of a generated extension: a long list, so it scrolls inside the dropdown. */
+.extension-playground .extension-playground-warnings > .extension-playground-dropdown {
+  max-height: min(60vh, 26rem);
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.extension-playground-warnings .extension-playground-dropdown p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.extension-playground-warnings strong {
+  display: block;
+  margin: 8px 0 4px;
+}
+
+.extension-playground-warnings strong:first-child {
+  margin-top: 0;
+}
+
+.extension-playground-warnings ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.2em;
+  overflow-wrap: anywhere;
+}
+
+.extension-playground-warnings summary {
+  border-color: var(--accent-alt);
+}
+
+.extension-playground-count {
+  min-width: 1.5em;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-alt);
+  color: var(--surface);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* The line under the text of a section: progress and results, what Import will do, or which
+   adapter.yaml is shown. */
+.extension-playground-line {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.extension-playground .extension-playground-line :is(button, select) {
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.extension-playground .extension-playground-line button {
+  cursor: pointer;
+}
+
+.extension-playground .extension-playground-line button:hover {
+  border-color: var(--accent);
+}
+
+.extension-playground .extension-playground-line button.is-primary {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 760;
+}
+
+.extension-playground .extension-playground-line label {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.extension-playground .extension-playground-line select {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* An error shows inside the box, in place of its code, so that the boxes keep their size. */
+.extension-playground-error {
+  display: none;
+}
+
+.playground-panel.has-error > .playground-output-box {
+  display: none;
+}
+
+.playground-panel.has-error > .extension-playground-error {
+  display: block;
+  flex: 1;
+  min-height: var(--code-pane-min);
+  max-height: var(--code-pane-max);
+  overflow: auto;
+  padding: 12px 16px;
+  border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+  background: light-dark(#f8f2f3, #2e1f21);
+  color: light-dark(#6a2f39, #eed3d7);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .playground-panel.has-error > .extension-playground-error {
+    min-height: 220px;
+  }
+}
+
+.extension-playground-error:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.extension-playground-error > strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.extension-playground-error h4 {
+  margin: 10px 0 4px;
+  font-size: 14px;
+}
+
+.extension-playground-error :is(p, ul) {
+  margin: 0 0 8px;
+}
+
+.extension-playground-error ul {
+  display: grid;
+  gap: 4px;
+  padding-left: 1.2em;
+}
+
+.extension-playground-error code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.extension-playground-error a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* A problem whose place in the Profile is known: a click on it, or on its button, shows the place. */
+.extension-playground-error .is-mappable {
+  cursor: pointer;
+}
+
+.extension-playground-error .is-mappable:hover {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.extension-playground-error .is-shown-problem {
+  border-radius: 4px;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.extension-playground .extension-playground-error .extension-playground-show {
+  padding: 0 8px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.extension-playground .extension-playground-error .extension-playground-show:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+@media (forced-colors: active) {
+  .extension-playground-error .is-shown-problem {
+    outline-color: Highlight;
+  }
+}
+
+.extension-playground-next {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The lines of the Generate page keep the height of one line when they are empty, so that a
+   message does not move the boxes. */
+.extension-playground-flow-generate .extension-playground-line {
+  min-height: 1lh;
+}
+
+/* A field that an error is about. */
+.extension-playground input[aria-invalid="true"] {
+  border-color: light-dark(#a26d76, #b1868d);
+  box-shadow: 0 0 0 1px light-dark(#a26d76, #b1868d);
+}
+
+.extension-playground .playground-editor > textarea[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px light-dark(#a26d76, #b1868d);
+}
+
+/* While the playground loads or runs, the editors cannot take text, and they show it. */
+.extension-playground .playground-editor > textarea:read-only {
+  cursor: progress;
+}
+
+.extension-playground .playground-editor:has(> textarea:read-only) > :is(.playground-highlight, .line-numbers),
+.extension-playground .playground-editor:not(.is-highlighted) > textarea:read-only {
+  opacity: 0.55;
+  /* Short runs do not blink. */
+  transition: opacity 0.15s 0.25s;
+}
+
+/* A Generate error shows in step 2, in place of the extension. */
+.extension-playground-flow .extension-playground-step.has-error > :is(.extension-playground-empty, #extension-result) {
+  display: none;
+}
+
+.extension-playground-step.has-error > .extension-playground-error {
+  display: block;
+  max-height: var(--code-pane-max);
+  overflow: auto;
+  padding: 12px 16px;
+  border: 1px solid light-dark(#a26d76, #b1868d);
+  border-radius: var(--radius);
+  background: light-dark(#f8f2f3, #2e1f21);
+  color: light-dark(#6a2f39, #eed3d7);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.extension-playground-flow .extension-playground-examples {
+  align-items: flex-start;
+}
+
+/* The Extension select, when one input makes several, and the file tabs. In the wide layout they
+   share one line; on narrow screens the select has a line of its own. */
+.extension-playground-file-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.extension-playground .extension-playground-file-controls label {
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+.extension-playground .extension-playground-file-controls select {
+  max-width: 100%;
+  margin: 0 0 4px;
+  padding: 3px 8px;
+  font-size: 13px;
+}
+
+/* File tabs show their whole name: they wrap on narrow screens, and scroll sideways in the wide
+   layout, where the row must keep its height. */
+.extension-playground-flow .tab-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2px;
+  margin-bottom: 0;
+}
+
+.extension-playground-flow .tab-list [role="tab"] {
+  flex: none;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+/* On a wide, tall enough screen, steps 1 to 3 fill the screen below the header, and the code boxes share what is left. */
+@media (min-width: 1101px) and (min-height: 640px) {
+  /* Under the Generate and Condition views, the bottom space is the 20px that the height of the
+     flow leaves, so the page does not scroll. */
+  .extension-playground:has(> .extension-playground-flow:not([hidden])) {
+    padding-bottom: 20px;
+  }
+
+  .extension-playground-flow {
+    height: calc(100dvh - var(--site-header-height, 84px) - clamp(16px, 3vw, 32px) - 20px);
+  }
+
+  /* The rows of steps 3 to 5 line up: heading, line of text, status, box. */
+  .extension-playground-flow {
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  }
+
+  /* The rows of steps 1 and 2 line up: heading, line of text, status, buttons or tabs, box. Each
+     row of step 2 is at most as tall as the row of step 1 beside it, so that step 2 never moves
+     step 1. */
+  .extension-playground-flow.extension-playground-flow-generate {
+    grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  }
+
+  .extension-playground-flow-generate .extension-playground-line {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The lines of the Condition page keep the height of two lines, so that a longer or shorter
+     message, or the Replace and Cancel buttons, do not move the boxes. A longer message is cut
+     after two lines; its tooltip has all of it. Their buttons and select are no taller than a
+     line of text. */
+  .extension-playground-flow-three .extension-playground-line {
+    min-height: 2lh;
+  }
+
+  .extension-playground-flow-three .extension-playground-line:not(:has(button, select)) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .extension-playground-flow-three .extension-playground-line :is(button, select) {
+    padding-block: 0;
+    line-height: 1.25;
+  }
+
+  .extension-playground-flow-generate .extension-playground-step-head {
+    flex-wrap: nowrap;
+  }
+
+  .extension-playground-flow-generate .extension-playground-step-head h2 {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .extension-playground-flow .extension-playground-file-controls {
+    flex-wrap: nowrap;
+  }
+
+  .extension-playground .extension-playground-file-controls label {
+    flex: none;
+    max-width: 45%;
+  }
+
+  .extension-playground-flow .tab-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .extension-playground-flow .extension-playground-step {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    min-height: 0;
+  }
+
+  /* When the screen is too short, a card scrolls inside. Dropdowns open inside their box, so
+     nothing is cut off. */
+  .extension-playground-flow .extension-playground-step {
+    overflow: auto;
+  }
+
+  /* The boxes keep their smallest size, so a long message under them makes the card scroll
+     instead of covering them. */
+  .extension-playground-flow :is(form, .playground-fields) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .extension-playground-flow #extension-result:not([hidden]) {
+    display: contents;
+  }
+
+  .extension-playground-flow .extension-playground-file-controls {
+    grid-row: 4;
+    align-self: end;
+    min-width: 0;
+  }
+
+  .extension-playground-flow #file-panel {
+    grid-row: 5;
+  }
+
+  .extension-playground-flow :is(#extension-empty, #generate-error) {
+    grid-row: 4 / -1;
+  }
+
+  .extension-playground-flow .extension-playground-step.has-error > .extension-playground-error {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .extension-playground-flow :is(.extension-playground-profile-panel, .extension-playground-adapter-panel, .extension-playground-resources-panel) {
+    grid-row: 4;
+  }
+
+  .extension-playground-flow .playground-grid {
+    flex: 1;
+    grid-template-rows: repeat(2, minmax(9rem, 1fr));
+    margin-bottom: 0;
+  }
+
+  /* A code box never gets smaller than this. When the screen is too short, the card scrolls instead. */
+  .extension-playground-flow .playground-panel {
+    flex: 1;
+    min-height: 9rem;
+    /* The box size comes from the column, not from the YAML inside it. */
+    contain: size;
+  }
+
+  .extension-playground-flow :is(.playground-editor, .playground-output),
+  .extension-playground-flow .playground-panel.has-error > .extension-playground-error {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .extension-playground-flow .extension-playground-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: none;
+    margin: 0;
+  }
+
+  .extension-playground-flow .extension-playground-empty[hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .extension-playground-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The Condition page has three sections side by side: Condition, Adapter and Platform resources. */
+@media (min-width: 1101px) {
+  .extension-playground-flow.extension-playground-flow-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Three columns are narrow, so a box title needs less room before its buttons wrap. */
+  .extension-playground-flow-three .playground-panel > .example-title > :is(label, h3) {
+    flex-basis: 6rem;
+  }
+}
+
+
+.extension-playground-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.extension-playground-options {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+  .extension-playground-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.extension-playground select {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  margin: 6px 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.extension-playground .extension-playground-examples button {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.extension-playground .extension-playground-run,
+.extension-playground .extension-playground-examples button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.extension-playground :is(.extension-playground-examples button, .extension-playground-run):is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* aria-disabled marks the busy state, while the playground loads or runs. */
+.extension-playground :is(.extension-playground-examples button, .extension-playground-run)[aria-disabled="true"] {
+  cursor: wait;
+}
+
+.extension-playground :is(button, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.extension-playground-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px 16px;
+  margin: 0 0 16px;
+}
+
+.extension-playground-summary div {
+  min-width: 0;
+}
+
+.extension-playground-summary dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.extension-playground-summary dd {
+  margin: 2px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.extension-playground .note {
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.extension-playground .note p {
+  margin: 0 0 6px;
+}
+
+.extension-playground .note ul {
+  margin: 6px 0 10px;
+  padding-left: 20px;
+}
+
+.extension-playground .note ul:last-child {
+  margin-bottom: 0;
+}
+
+.extension-playground .extension-playground-skipped {
+  margin-top: 16px;
+}
+
+/* Long file names wrap on narrow screens. */
+.extension-playground .tab-list [role="tab"] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.extension-playground .playground-panel h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A file name breaks only when it does not fit on a line of its own: first the buttons move under it. */
+.extension-playground .playground-panel > .example-title > #file-heading {
+  flex-basis: auto;
+  min-width: auto;
+  overflow-wrap: break-word;
+}
+
+/* Step 4: commands to run on your own machine, each with a Copy button. */
+.extension-playground-command {
+  min-width: 0;
+}
+
+.extension-playground-command .example-title h3 {
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.extension-playground .extension-playground-command .example-title button {
+  flex: none;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.extension-playground .extension-playground-command .example-title button:hover {
+  border-color: var(--accent);
+}
+
+/* Copy buttons show an icon: a clipboard, then a tick once the text is copied. */
+.extension-playground .example-title button:is(.copy-button, .open-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 7px;
+}
+
+:is(.copy-button, .open-button) svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.copy-button .copied-icon,
+.copy-button.is-copied .copy-icon {
+  display: none;
+}
+
+.copy-button.is-copied .copied-icon {
+  display: block;
+  color: var(--accent);
+}
+
+.extension-playground-copy-hint {
+  margin: 0;
+  padding: 9px 13px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+/* In a code box the hint shows over the bottom of the code, so that the box keeps its size. */
+.extension-playground .playground-panel {
+  position: relative;
+}
+
+.playground-panel > .extension-playground-copy-hint {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  z-index: 2;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgba(11, 19, 21, 0.2);
+}
+
+.extension-playground .extension-playground-skipped ul {
+  margin-bottom: 6px;
+}
+
+/* How to check is a view of its own, so its section needs no line above it. */
+.extension-playground-check > .extension-playground-step {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* On How to check, the text uses the whole width of the page, like the command boxes. */
+.extension-playground-check .short {
+  max-width: none;
+}
+
+/* In forced colors the backgrounds that mark the picked example and the open file tab are gone, so
+   they get a mark in the Highlight colour. */
+@media (forced-colors: active) {
+  .extension-playground .extension-playground-examples button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .extension-playground .tab-list [role="tab"][aria-selected="true"] {
+    border-bottom: 3px solid Highlight;
+  }
+}
