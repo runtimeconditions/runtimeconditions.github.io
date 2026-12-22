@@ -241,7 +241,7 @@ a:hover {
 
 /* Just above the menu breakpoint the links drop their icons and close up,
    so they stay on one line beside the logo. */
-@media (min-width: 961px) and (max-width: 1180px) {
+@media (min-width: 961px) and (max-width: 1040px) {
   .top-links {
     flex-wrap: nowrap;
     gap: 8px 14px;
