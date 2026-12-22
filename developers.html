@@ -25,7 +25,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <script src="assets/theme.js"></script>
-    <link rel="stylesheet" href="assets/styles.css?v=6" />
+    <link rel="stylesheet" href="assets/styles.css?v=7" />
   </head>
   <body>
     <header class="site-header">
@@ -36,6 +36,7 @@
           <a href="start.html" aria-current="page" data-tip="Read the guide, from the core ideas to running the demo"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Docs</span></a>
           <a href="how-it-works.html" data-tip="See the four stages, from a line of code to a running app"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span>How it works</span></a>
           <a href="features.html" data-tip="What Runtime Conditions gives developers and platform teams"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Features</span></a>
+          <a href="playground.html" data-tip="Turn Python or Go code into a profile, right in your browser"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>Playground</span></a>
           <a href="https://github.com/runtimeconditions/spec/blob/main/docs/sixth-draft.md" data-tip="Read the latest draft of the specification" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><span>Specification</span></a>
           <a href="https://extensions.runtimeconditions.io/" data-tip="Browse every extension and its Go, Python, TypeScript, Java and Rust packages" target="_blank" rel="noopener noreferrer"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Registry</span></a>
           <a href="community.html" data-tip="Talk to the people building Runtime Conditions"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Community</span></a>
@@ -49,7 +50,8 @@
     <div class="guide-layout">
       <aside class="sidebar" aria-label="Guide chapters">
         <p class="sidebar-title">Reader Guide</p>
-        <ol class="chapter-list">
+        <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="chapter-list"><span class="sidebar-toggle-text"><span class="sidebar-toggle-title">Reader Guide</span><span class="sidebar-toggle-current"><span class="num">03</span> Code to profile</span></span><span class="sidebar-toggle-icon" aria-hidden="true"></span></button>
+        <ol class="chapter-list" id="chapter-list">
           <li><a href="start.html"><span class="num">00</span><span>Start here</span></a></li>
           <li><a href="concepts.html"><span class="num">01</span><span>Core concepts</span></a></li>
           <li><a href="spec.html"><span class="num">02</span><span>Profile shape</span></a></li>
@@ -673,6 +675,6 @@ conditions:
     </footer>
     <script src="assets/tabs.js" defer></script>
     <script src="assets/syntax.js" defer></script>
-    <script src="assets/buggy.js?v=4" defer></script>
+    <script src="assets/buggy.js?v=5" defer></script>
   </body>
 </html>
