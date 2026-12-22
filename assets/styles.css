@@ -236,6 +236,24 @@ a:hover {
   color: var(--muted);
   font-weight: 650;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Just above the menu breakpoint the links drop their icons and close up,
+   so they stay on one line beside the logo. */
+@media (min-width: 961px) and (max-width: 1040px) {
+  .top-links {
+    flex-wrap: nowrap;
+    gap: 8px 14px;
+  }
+
+  .top-links a:not(.social-link) .nav-icon {
+    display: none;
+  }
+
+  .top-links .social-link + .social-link {
+    margin-left: -10px;
+  }
 }
 
 .top-links a:hover,
@@ -564,6 +582,73 @@ a:hover {
   font-size: 12px;
 }
 
+/* The chapter menu button, shown only on small screens. */
+.sidebar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-toggle-text {
+  display: grid;
+  gap: 1px;
+}
+
+.sidebar-toggle-title {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 780;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sidebar-toggle-current {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sidebar-toggle-current .num {
+  margin-right: 4px;
+  color: var(--accent);
+}
+
+.sidebar-toggle-icon {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -4px 4px 0 0;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-toggle[aria-expanded="true"] .sidebar-toggle-icon {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.sidebar-toggle:hover .sidebar-toggle-current {
+  color: var(--accent-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-toggle-icon {
+    transition: none;
+  }
+}
+
 .content {
   max-width: 880px;
 }
@@ -713,6 +798,8 @@ code {
 /* FAQ: each question is closed until the reader opens it. */
 .faq-list {
   display: grid;
+  /* A wide table in an open answer scrolls inside it instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin: 28px 0 34px;
 }
@@ -884,66 +971,52 @@ tr:last-child td {
   border-bottom: 0;
 }
 
-/* On small screens each table row becomes a card, with every cell after the
-   first labelled by its column heading (the labels are added by buggy.js). */
-@media (max-width: 640px) {
-  .table-wrap.is-stackable {
-    overflow: visible;
-    border: 0;
-    background: none;
-  }
-
-  .is-stackable table {
+/* On small screens tables keep their rows and columns: the text gets smaller
+   instead. A table of up to three columns fits the screen; a wider one scrolls
+   sideways inside its frame. */
+@media (max-width: 760px) {
+  table {
     min-width: 0;
+    font-size: 14px;
+    line-height: 1.45;
   }
 
-  .is-stackable thead,
-  .is-stackable .table-head-row {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+  table:has(tr > :nth-child(4)) {
+    min-width: 560px;
   }
 
-  .is-stackable :is(table, tbody, tr, td) {
-    display: block;
+  th,
+  td {
+    padding: 9px 10px;
   }
 
-  .is-stackable tr {
-    padding: 6px 0;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
+  th {
+    font-size: 11px;
   }
 
-  .is-stackable tr + tr {
-    margin-top: 10px;
-  }
-
-  .table-wrap.is-stackable td {
-    width: auto;
-    padding: 6px 14px;
-    border: 0;
-  }
-
-  .table-wrap.is-stackable :is(td, td code) {
+  td,
+  td code {
     overflow-wrap: anywhere;
   }
+}
 
-  .is-stackable td:first-child {
-    font-weight: 700;
+@media (max-width: 480px) {
+  table {
+    font-size: 12.5px;
   }
 
-  .is-stackable td[data-label]::before {
-    content: attr(data-label);
-    display: block;
-    margin-bottom: 2px;
-    color: var(--muted);
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+  th,
+  td {
+    padding: 8px 7px;
+  }
+
+  th {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  td code {
+    font-size: 0.92em;
   }
 }
 
@@ -1122,47 +1195,33 @@ tr:last-child td {
     gap: 22px;
   }
 
-  /* The chapters become one strip that scrolls sideways, so the page starts near the top. */
+  /* The chapters fold into a menu that names the chapter being read. Without
+     scripts (no data-theme on the root) the full list stays open. */
   .sidebar {
     position: static;
     max-height: none;
-    padding: 12px 0;
+    overflow: visible;
   }
 
-  .sidebar-title {
-    margin-bottom: 8px;
-    padding: 0 14px;
+  :root[data-theme] .sidebar {
+    padding: 0;
   }
 
-  .chapter-list {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 0 14px 2px;
-    scrollbar-width: none;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent);
-    mask: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent);
-  }
-
-  .chapter-list::-webkit-scrollbar {
+  :root[data-theme] .sidebar-title {
     display: none;
   }
 
-  .chapter-list li {
-    flex: none;
+  :root[data-theme] .sidebar-toggle {
+    display: flex;
   }
 
-  .chapter-list a {
-    grid-template-columns: auto auto;
-    gap: 6px;
-    padding: 7px 11px;
-    border: 1px solid var(--line);
-    white-space: nowrap;
+  :root[data-theme] .sidebar:not(.is-open) .chapter-list {
+    display: none;
   }
 
-  .sidebar .chapter-list a[aria-current="page"] {
-    border-color: var(--accent);
-    box-shadow: none;
+  :root[data-theme] .sidebar .chapter-list {
+    padding: 8px;
+    border-top: 1px solid var(--line);
   }
 
   .two-col {
@@ -2973,6 +3032,47 @@ td.cmds {
 
 .playground-panel h2 {
   margin: 0;
+  font: inherit;
+}
+
+/* Copies the generated profile; disabled until there is one. */
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  margin: -4px -6px -4px 0;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.copy-button:hover:not(:disabled),
+.copy-button:focus-visible {
+  border-color: var(--accent);
+  background: var(--chip-bg);
+  color: var(--ink);
+}
+
+.copy-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.copy-button.is-copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-button {
+    transition: none;
+  }
 }
 
 .playground-editor {

@@ -177,6 +177,38 @@ form.addEventListener("submit", (event) => {
   void run({ source, name, workloadUri });
 });
 
+// The copy button works only while there is a profile to copy.
+const copyButton = document.querySelector("#copy-yaml");
+const copyLabel = copyButton.querySelector(".copy-button-label");
+let copiedTimer;
+
+function resetCopyButton() {
+  clearTimeout(copiedTimer);
+  copyButton.classList.remove("is-copied");
+  copyLabel.textContent = "Copy";
+}
+
+new MutationObserver(() => {
+  copyButton.disabled = !yaml.textContent;
+  resetCopyButton();
+}).observe(yaml, { childList: true, characterData: true, subtree: true });
+
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(yaml.textContent);
+  } catch {
+    // Without clipboard access, select the YAML so it can be copied by hand.
+    window.getSelection().selectAllChildren(yaml);
+    status.textContent = "Press Ctrl+C or Cmd+C to copy the selected YAML.";
+    return;
+  }
+  copyButton.classList.add("is-copied");
+  copyLabel.textContent = "Copied";
+  status.textContent = "Profile YAML copied to the clipboard.";
+  clearTimeout(copiedTimer);
+  copiedTimer = setTimeout(resetCopyButton, 2000);
+});
+
 form.addEventListener("input", () => {
   if (yaml.textContent) {
     yaml.textContent = "";
