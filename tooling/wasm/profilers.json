@@ -20,6 +20,13 @@
       "archive": "rc-profiler-java_{version}_wasm.tar.gz",
       "checksums": "WASM-SHA256SUMS",
       "module": "rc-profiler-java.js.wasm"
+    },
+    {
+      "id": "typescript",
+      "repository": "runtimeconditions/ts-rc-profiler",
+      "archive": "ts-rc-profiler_{tag}_browser.tar.gz",
+      "checksums": "SHA256SUMS",
+      "module": "profiler.js"
     }
   ]
 }
